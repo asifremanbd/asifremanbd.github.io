@@ -1,6 +1,6 @@
 ---
 title: "Outdoor KNX panels in winter: 8 ways to protect your electronics, 3 mistakes that kill them"
-date: 2026-11-30T14:00:00+06:00
+date: 2026-11-30T12:00:00+06:00
 slug: "outdoor-knx-panels-winter"
 label: "Outdoor KNX panels in winter"
 description: "Outdoor KNX and DALI panels below -20 °C: check operating ratings, stop condensation, size and control a panel heater, and avoid 3 common mistakes."

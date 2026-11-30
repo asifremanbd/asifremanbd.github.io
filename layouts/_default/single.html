@@ -1,0 +1,5 @@
+{{ define "main" }}<article>{{ with .Params.label }}<span class="hl">{{ . }}</span>{{ end }}
+<h1>{{ .Title }}</h1><p class="meta">{{ if .Date }}{{ .Date.Format "2 January 2006" }} · {{ end }}{{ .ReadingTime }} min read · Asif Reman</p>
+{{ .Content }}
+<div class="cta"><strong>Planning a KNX, DALI or smart-building project?</strong><br>I help global projects plan and integrate intelligent building technologies that stay simple to run and maintain. <a href="{{ "/about/" | relURL }}">Get in touch</a>.</div>
+</article>{{ end }}

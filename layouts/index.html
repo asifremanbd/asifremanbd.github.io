@@ -1,0 +1,4 @@
+{{ define "main" }}<span class="hl">automation · IoT · security · smart buildings</span>
+<h1>Hi, I'm Asif Reman</h1>
+<p>I help global projects plan and integrate automation, IoT, security and intelligent building technologies (KNX, DALI, smart homes and buildings) that stay simple to run and maintain.</p>
+<h2>Latest articles</h2>{{ range first 10 (where site.RegularPages "Section" "posts").ByDate.Reverse }}<div class="card"><p class="meta">{{ .Date.Format "2 Jan 2006" }}</p><h3 style="margin:.2em 0"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.description }}</p></div>{{ end }}{{ end }}

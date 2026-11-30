@@ -1,0 +1,31 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }} · KNX, DALI &amp; smart building integration{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+{{ $desc := .Params.description | default site.Params.description }}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Title }}"><meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}"><meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+{{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}"><meta name="twitter:card" content="summary_large_image">{{ end }}
+<meta name="author" content="Asif Reman">
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#EEF3FA;--ink:#0F1B2D;--blue:#9CC2FF;--yel:#FFB020;--mut:#3D4B5E}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--ink)}a:hover{color:var(--mut)}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header.site{border-bottom:3px solid var(--ink);padding:18px 0;margin-bottom:36px}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font:800 26px 'Bricolage Grotesque',sans-serif;text-decoration:none}
+nav a{margin-left:18px;font-weight:600;text-decoration:none}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+h1{font-size:44px;margin:.2em 0 .4em}h2{font-size:30px;margin-top:1.8em}h3{font-size:23px;margin-top:1.4em}
+.hl{display:inline-block;background:var(--yel);border-radius:10px;padding:2px 16px 5px;transform:rotate(-1.2deg);font:700 26px Caveat,cursive}
+.meta{color:var(--mut);font-size:15px}
+img{max-width:100%;height:auto;border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:1em 0}th,td{border:1px solid #c9d6ea;padding:8px 10px;text-align:left;vertical-align:top}th{background:#dfe8f6}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px 24px;margin:18px 0}
+.cta{background:var(--ink);color:#fff;border-radius:18px;padding:24px 28px;margin:40px 0}.cta a{color:var(--yel)}
+footer.site{border-top:3px solid var(--ink);margin-top:60px;padding:22px 0 40px;color:var(--mut);font-size:15px}
+</style>

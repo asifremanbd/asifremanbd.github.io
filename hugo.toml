@@ -1,0 +1,13 @@
+baseURL = "https://asifremanbd.github.io/"
+languageCode = "en-us"
+title = "Asif Reman"
+enableRobotsTXT = true
+[params]
+description = "Helping global projects integrate automation, IoT, security, and intelligent building technologies."
+author = "Asif Reman"
+[outputs]
+home = ["HTML", "RSS"]
+[markup.goldmark.renderer]
+unsafe = true
+[sitemap]
+changefreq = "weekly"

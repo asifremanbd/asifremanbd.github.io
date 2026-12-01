@@ -16,14 +16,14 @@ AI tools have made the build part fast. A beginner can now describe a dashboard 
 
 ## Why it matters
 
-A recent r/homeassistant post showed a first dashboard built entirely with Claude Code: lights, music, weather, a coffee machine, the TV, a dishwasher, a Tesla and a robot vacuum, all on one glassy screen. It drew over a thousand upvotes, and the comments are a free design review.
+The same pattern shows up again and again. A first dashboard puts everything on one screen: lights, music, weather, appliances, the car, the robot vacuum. It looks great in a screenshot. Then daily life tests it.
 
-- One commenter called it visually too cluttered and asked how much of it needs to be visible all the time.
-- Another said it wastes space on things you rarely use, while the things that matter take several taps.
-- A third explained why big custom dashboards become a burden: too much scrolling for other people in the house, custom cards that break after an update, and every new device meaning a hunt through YAML.
-- The author admitted the mobile view was mostly scrolling.
+- It feels cluttered, and nobody is sure what needs to be visible all the time.
+- Things you rarely use take the best space, while the things that matter take several taps.
+- Other people in the house get lost, custom cards break after an update, and every new device means a hunt through YAML.
+- The phone view turns into endless scrolling.
 
-None of that is about AI. It is the same thing that happens to any dashboard designed for its builder instead of the people who live with it.
+None of that is about AI. It is what happens to any dashboard designed for its builder instead of the people who live with it.
 
 ## The 8 rules
 
@@ -35,7 +35,7 @@ A wall screen is read while walking past, often from across the room. Big tiles,
 
 ### 2. Status first, controls one tap deeper
 
-The main screen should answer questions: is anything open, running, finished or wrong? Fine controls like colour pickers and dimmer levels belong in a pop-up or a second page. In the thread, a commenter suggested one card per room that doubles as the way into that room's details.
+The main screen should answer questions: is anything open, running, finished or wrong? Fine controls like colour pickers and dimmer levels belong in a pop-up or a second page. One card per room that also opens that room's details keeps the main screen short.
 
 **Pro tip:** for every tile, ask "what question does this answer?" If there is no question, it goes one level down.
 
@@ -47,7 +47,7 @@ Home Assistant cards and sections have [visibility conditions](https://home-assi
 
 ### 4. One view per screen
 
-A 10-inch landscape tablet and a phone in portrait need different layouts. In the thread, a wall-tablet owner said big cards do not fit 10.1 inches, and the author said the phone view was mostly scrolling. Build a calm overview for the wall and a short list of quick actions for the phone.
+A 10-inch landscape tablet and a phone in portrait need different layouts. Big cards that look fine on a monitor do not fit a 10-inch wall tablet, and the same layout on a phone becomes endless scrolling. Build a calm overview for the wall and a short list of quick actions for the phone.
 
 **Pro tip:** each screen gets its own dashboard URL, so changing one never breaks the other.
 
@@ -136,4 +136,3 @@ I help global projects plan and integrate automation, IoT, security and intellig
 - [Automation World: HMI, going from cute to effective](https://automationworld.com/products/control/article/13296531/hmi-going-from-cute-to-effective)
 - [HA Community: How best to power a tablet?](https://community.home-assistant.io/t/how-best-to-power-a-tablet/686488)
 - [openHAB Community: Bloated battery in tablet](https://community.openhab.org/t/bloated-battery-in-tablet-fire-hazard/145821)
-- [Example dashboard from the thread (flatwhite-ha on GitHub)](https://github.com/flatwhiteflow/flatwhite-ha)

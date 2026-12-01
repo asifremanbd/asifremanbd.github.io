@@ -10,7 +10,7 @@ tags: ["KNX", "DALI", "control panels", "smart buildings"]
 
 An outdoor panel is a small climate you have to manage: keep it above the devices' operating floor and keep it dry. Cold alone is rarely what kills the electronics. Water is.
 
-A recent [r/KNX thread](https://www.reddit.com/r/KNX/comments/1y691zg/what_happens_below_20c/) asked what happens when an outdoor metal panel full of KNX and DALI gear drops below -20 °C. The top reply, from an installer, was simple: add a panel heater, it is standard for outside panels in Central Europe. That is right, but how you choose, place and control that heater decides whether it actually protects anything.
+A common question from installers: what happens when an outdoor metal panel full of KNX and DALI gear drops below -20 °C? The usual answer is simple: add a panel heater, it is standard for outside panels in Central Europe. That is right, but how you choose, place and control that heater decides whether it actually protects anything.
 
 ![Winter-proof outdoor KNX panels checklist](/social/2026-11-30-outdoor-knx-panels-winter/pin1.jpg)
 
@@ -119,7 +119,6 @@ A panel heater is cheap. A water-damaged gateway or power supply in the middle o
 
 ### Sources
 
-- [r/KNX: What happens below -20C?](https://www.reddit.com/r/KNX/comments/1y691zg/what_happens_below_20c/)
 - [ABB i-bus KNX actuator datasheet (temperature ranges)](https://library.e.abb.com/public/a1dbd4d1e6364acebb86ba54526b056c/ESS_X121_MBA_XX_V1-1_2CDG941078P0002.pdf)
 - [MDT AKS-01UP.03 datasheet (operating, storage, condensation)](https://www.eibmarkt.com/Files/DatenblattE/AKS-01UP-03_MDT_DS_GB.PDF)
 - [STEGO via DesignSpark: Condensation, the creeping danger](https://www.rs-online.com/designspark/condensation-the-creeping-danger)

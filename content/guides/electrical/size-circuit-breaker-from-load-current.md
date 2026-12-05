@@ -1,7 +1,7 @@
 ---
 title: "How to Size a Circuit Breaker from Load Current (230 V, 400 V and US 240 V)"
 slug: "size-circuit-breaker-from-load-current"
-date: 2026-12-05T22:10:00+06:00
+date: 2026-12-05T19:40:00+06:00
 lastmod: 2026-12-05
 label: "protection"
 description: "Step-by-step breaker sizing for home circuits: load current formulas, kW-to-amps shortcuts, the Ib ≤ In ≤ Iz rule, NEC's 125 % rule and worked examples."

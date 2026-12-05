@@ -1,0 +1,7 @@
+{{ define "main" }}<article>{{ with .Params.label }}<span class="hl">{{ . }}</span>{{ end }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<h2>Topics</h2>
+{{ range where .Pages.ByWeight "Params.kind" "!=" "log" }}<div class="card"><p class="meta">{{ printf "%02d" .Weight }}{{ with .Params.days }} · {{ delimit . ", " }}{{ end }}</p><h3 style="margin:.2em 0"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.description }}</p></div>{{ end }}
+{{ range where .Pages "Params.kind" "log" }}<p class="meta">Which class covered what? See the <a href="{{ .RelPermalink }}">{{ .Title }}</a>.</p>{{ end }}
+</article>{{ end }}

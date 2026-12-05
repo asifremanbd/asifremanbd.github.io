@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # rebuild before each social slot so scheduled guides (future-dated) go live
+    # 07:15, 11:45, 16:15 UTC = 13:15, 17:45, 22:15 Dhaka (UK winter slots 08:00, 12:30, 17:00)
+    - cron: '15 7 * * *'
+    - cron: '45 11 * * *'
+    - cron: '15 16 * * *'
 permissions:
   contents: read
   pages: write

@@ -6,7 +6,12 @@ enableRobotsTXT = true
 description = "Helping global projects integrate automation, IoT, security, and intelligent building technologies."
 author = "Asif Reman"
 [outputs]
-home = ["HTML", "RSS"]
+home = ["HTML", "RSS", "llms"]
+[outputFormats.llms]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+notAlternative = true
 [markup.goldmark.renderer]
 unsafe = true
 [sitemap]

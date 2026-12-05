@@ -1,0 +1,6 @@
+{{ define "main" }}<article>{{ with .Params.label }}<span class="hl">{{ . }}</span>{{ end }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ with .Sections }}<h2>Series</h2>{{ range .ByWeight }}<div class="card"><h3 style="margin:.2em 0"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.description }}</p><p class="meta">{{ len .RegularPages }} guide{{ if ne (len .RegularPages) 1 }}s{{ end }}{{ with .Params.status }} · {{ . }}{{ end }}</p></div>{{ end }}{{ end }}
+{{ with .RegularPages }}<h2>Guides</h2>{{ range .ByDate.Reverse }}<div class="card"><p class="meta">{{ .Date.Format "2 Jan 2006" }}</p><h3 style="margin:.2em 0"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.description }}</p></div>{{ end }}{{ else }}{{ if not .Sections }}<p class="meta">The first guides in this series are on their way.</p>{{ end }}{{ end }}
+</article>{{ end }}

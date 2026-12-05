@@ -1,0 +1,15 @@
+{{ define "main" }}<article class="guide">
+<p class="meta"><a href="{{ "/guides/" | relURL }}">Guides</a> › <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+{{ with .Params.label }}<span class="hl">{{ . }}</span>{{ end }}
+<h1>{{ .Title }}</h1>
+<p class="meta">Asif Reman · Published {{ .Date.Format "2 January 2006" }} · Last verified {{ .Lastmod.Format "2 January 2006" }} · {{ .ReadingTime }} min read</p>
+{{ with .Params.answer }}<p class="answer">{{ . | markdownify }}</p>{{ end }}
+{{ with .Params.takeaways }}<div class="tk"><strong>Key takeaways</strong><ol>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ol></div>{{ end }}
+{{ .Content }}
+{{ with .Params.faq }}<h2 id="faq">FAQ</h2>{{ range . }}<details class="faq"><summary>{{ .q }}</summary><p>{{ .a | markdownify }}</p></details>{{ end }}{{ end }}
+{{ with .Params.sources }}<h2 id="sources">Sources</h2><ul class="src">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
+<div class="cta"><strong>Planning a KNX, DALI or smart-building project?</strong><br>I help global projects plan and integrate intelligent building technologies that stay simple to run and maintain. <a href="{{ "/about/" | relURL }}">Get in touch</a>.</div>
+</article>
+<script type="application/ld+json">{{ $a := dict "@context" "https://schema.org" "@type" "TechArticle" "headline" .Title "description" .Params.description "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "mainEntityOfPage" .Permalink "author" (dict "@type" "Person" "name" "Asif Reman" "url" ("/about/" | absURL) "jobTitle" "KNX & smart home design consultant") "publisher" (dict "@type" "Person" "name" "Asif Reman") "about" .Params.tags }}{{ with .Params.image }}{{ $a = merge $a (dict "image" (. | absURL)) }}{{ end }}{{ $a | jsonify | safeJS }}</script>
+{{ with .Params.faq }}<script type="application/ld+json">{{ $qs := slice }}{{ range . }}{{ $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify))) }}{{ end }}{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $qs | jsonify | safeJS }}</script>{{ end }}
+{{ end }}

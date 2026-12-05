@@ -1,0 +1,12 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }} Remote KNX and smart-home electrical design consultant serving the UK, EU, GCC and US. Practical, standards-referenced guides on residential electrical design, protection and solar for KNX smart homes.
+
+## Guides
+{{ range (where site.RegularPages "Section" "guides").ByDate.Reverse }}- [{{ .Title }}]({{ .Permalink }}): {{ .Params.description }}
+{{ end }}
+## Articles
+{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}- [{{ .Title }}]({{ .Permalink }}): {{ .Params.description }}
+{{ end }}
+## About
+- [About Asif Reman]({{ "/about/" | absURL }}): services and contact.

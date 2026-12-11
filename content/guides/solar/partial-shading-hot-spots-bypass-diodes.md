@@ -132,7 +132,7 @@ With a group bypassed, the string's power–voltage curve develops **more than o
 
 ### Half-cut cells and orientation
 
-Half-cut modules split the module into a top and a bottom half, connected in parallel within each diode group. If the **bottom half** is shaded in **portrait** (row shading, a parapet shadow, snow sliding down), the top half carries on and the module keeps about **50 %**. In GSES' 360 W example, a standard module dropped to 0 W while a half-cut module gave about 180 W. In **landscape**, a bottom-edge shadow usually covers one diode group, so the module loses about a third either way.
+Half-cut modules split the module into a top and a bottom half, connected in parallel within each diode group. If the **bottom half** is shaded in **portrait** (row shading, a parapet shadow, snow sliding down), the top half carries on and the module keeps about **50 %**. In GSES' 360 W example, a standard module dropped to 0 W while a half-cut module gave about 180 W. More on what half-cut cells do and don't change: [half-cut cell solar panels](/guides/solar/half-cut-cell-solar-panels/). In **landscape**, a bottom-edge shadow usually covers one diode group, so the module loses about a third either way.
 
 ## How to estimate and limit the loss
 

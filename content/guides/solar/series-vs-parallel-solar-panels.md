@@ -120,7 +120,7 @@ A set of panels in series is a **string**. Strings in parallel make an **array**
 
 1. **Read the module datasheet**: Voc, Isc, Vmp, Imp, the Voc temperature coefficient and the **maximum series fuse rating** (see [solar panel datasheet explained](/guides/solar/solar-panel-datasheet-explained/)).
 2. **Read the inverter datasheet**: maximum DC input voltage, MPPT voltage range, number of MPPTs, and maximum input and short-circuit current **per MPPT**.
-3. **Series count**: the string's cold-morning Voc must stay below the maximum DC voltage; its hot-afternoon Vmp must stay above the bottom of the MPPT range. Cold Voc ≈ n × Voc × (1 + β_Voc × (T_min − 25)).
+3. **Series count**: the string's cold-morning Voc must stay below the maximum DC voltage; its hot-afternoon Vmp must stay above the bottom of the MPPT range. Cold Voc ≈ n × Voc × (1 + β_Voc × (T_min − 25)). The full method, with hot Vmp and current checks, is in [how many panels per string](/guides/solar/how-many-panels-per-string-cold-voc-hot-vmp/).
 4. **Parallel count**: total Imp on one MPPT should not exceed its input current limit (or you lose power), and total Isc must not exceed its short-circuit limit (that's a hard limit).
 5. **Fusing**: one or two parallel strings need none. With more, apply the rule below.
 6. **Matching**: same module model in a string; same number of modules and same orientation for strings in parallel.

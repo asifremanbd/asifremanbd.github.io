@@ -109,7 +109,7 @@ Every load type has its own behaviour, so you apply the factor **group by group*
 - **Diversity factor** (above 1): the sum of the individual maximum demands of several boards ÷ the maximum demand of all of them together. Used when several sub-boards feed one main board.
 - **Simultaneity or coincidence factor** (below 1): the reciprocal of the diversity factor. IEC 61439-2 calls the board-level version the **rated diversity factor** and, confusingly, gives it values below 1.
 
-Textbooks and manufacturers swap these names. Read the table's definition before you use its numbers. Diversity between boards gets its own guide; this one is about getting from a load list to one maximum demand figure.
+Textbooks and manufacturers swap these names. Read the table's definition before you use its numbers. Diversity between boards gets its own guide; this one is about getting from a load list to one maximum demand figure. How the UK, US, Gulf and Bangladesh methods compare on one house is in [demand factors for homes compared](/guides/electrical/demand-factors-homes-iec-bs7671-nec-bnbc/).
 
 ### Loads that get no diversity
 

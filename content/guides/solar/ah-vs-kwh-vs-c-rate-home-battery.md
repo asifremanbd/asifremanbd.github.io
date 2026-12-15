@@ -155,7 +155,9 @@ One module fails on **power**, not on energy. The second one fixes the power and
 Three 51.2 V, 100 Ah modules hold 15.4 kWh. At midday the solar surplus is 6 kW. The datasheet recommends 50 A of charging per module between 10 and 35 °C, but only 20 A between 35 and 50 °C.
 
 <pre class="fx">At 25 °C   3 × 50 A × 51.2 V = 7.7 kW → takes all 6 kW
-At 40 °C   3 × 20 A × 51.2 V = 3.1 kW → about half the surplus is exported or lost</pre>
+At 40 °C   3 × 20 A × 51.2 V = 3.1 kW → about half the surplus</pre>
+
+The rest of the 6 kW is exported or lost.
 
 The battery didn't get smaller. The tap did. An air-conditioned utility room is worth more here than a fourth module.
 

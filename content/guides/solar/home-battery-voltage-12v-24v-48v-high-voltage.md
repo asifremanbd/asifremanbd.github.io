@@ -97,16 +97,16 @@ The inverter sizes for 12, 24 and 48 V are Victron's preferred limits for batter
 3  Compare I with     the battery's maximum continuous current
                       the cable rating and voltage drop
                       the DC fuse or breaker
-4  Check              battery voltage range inside the inverter's battery range
+4  Check              battery voltage range fits the inverter's
 5  Check              both products on the approved compatibility list</pre>
 
 Use **Vmin**, the battery voltage near empty, because that's when the current is highest. Use η of about 0.95 for the inverter if the datasheet doesn't give one.
 
 Example for 5 kW on a 48 V battery that goes down to 44.5 V:
 
-<pre class="fx">I = 5000 ÷ (44.5 × 0.95) = 118 A         (not the 104 A of the simple formula)
+<pre class="fx">I = 5000 ÷ (44.5 × 0.95) = 118 A   (simple formula: 104 A)
 Cable: 35 mm² is listed for 105 A → too small
-       50 mm² is listed for 150 A → OK    (Victron table, total length ≤ 5 m)</pre>
+       50 mm² is listed for 150 A → OK   (Victron table, ≤ 5 m)</pre>
 
 The inverter manual has the last word on cable and fuse sizes.
 
@@ -128,7 +128,7 @@ A single module would be overloaded: 110 A against a limit of 100 A. Two modules
 
 ### 3. Villa: 10 kW three-phase hybrid inverter
 
-<pre class="fx">48 V:              10 000 ÷ 48    = 208 A   needs heavy cables and several modules
+<pre class="fx">48 V:              10 000 ÷ 48    = 208 A   heavy cables, several modules
 BYD HVM 16.6:      10 000 ÷ 307.2 = 32.6 A
   near empty:      10 000 ÷ 240   = 41.7 A   limit 50 A → OK</pre>
 

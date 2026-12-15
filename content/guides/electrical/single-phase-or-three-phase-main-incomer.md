@@ -139,11 +139,11 @@ Here is the same 129 A of load, shared out in two ways:
 | Good | 48 A | 42 A | 39 A | 8 A | 48 A |
 | Poor | 60 A | 35 A | 34 A | 26 A | 60 A |
 
-<pre class="fx">IN = √(L1² + L2² + L3² − L1·L2 − L2·L3 − L3·L1)      same power factor on each phase</pre>
+<pre class="fx">IN = √(L1² + L2² + L3² − L1·L2 − L2·L3 − L3·L1)</pre>
 
-With a 25 % margin, the good split needs 60 A, so a 63 A incomer works. The poor split needs 75 A, so you would buy 80 A for the same house.
+The formula assumes the same power factor on each phase. With a 25 % margin, the good split needs 60 A, so a 63 A incomer works. The poor split needs 75 A, so you would buy 80 A for the same house.
 
-**That is how I calculated the neutral column (N), but the formula ignores harmonics.** LED drivers, computers and other electronic supplies draw third-harmonic current. On three phases those currents add in the neutral instead of cancelling. IEC 60364-5-52 covers this in Annex E: once the third harmonic passes about 33 % of the line current, the neutral carries more than the lines. In homes I keep the neutral the same size as the lines.
+**The neutral column (N) comes from that formula, which ignores harmonics.** LED drivers, computers and other electronic supplies draw third-harmonic current. On three phases those currents add in the neutral instead of cancelling. IEC 60364-5-52 covers this in Annex E: once the third harmonic passes about 33 % of the line current, the neutral carries more than the lines. In homes I keep the neutral the same size as the lines.
 
 ## Worked examples
 
@@ -176,7 +176,7 @@ I'd start with load management. I'd choose three-phase if the owners plan a seco
 Maximum demand is 36 kW at PF 0.9, from the [floor-area estimate](/guides/electrical/load-estimate-by-floor-area-w-per-m2/).
 
 <pre class="fx">On one phase     36 000 ÷ (230 × 0.9)        = 174 A   not practical
-On three phases  36 000 ÷ (√3 × 400 × 0.9)   = 57.7 A per phase, if balanced
+On three phases  36 000 ÷ (√3 × 400 × 0.9)   = 57.7 A if balanced
 Busiest phase 10 % above the average        = 63.5 A
 With 25 % growth                            = 79.4 A
 Incomer: 80 A would have no reserve → 100 A MCCB</pre>

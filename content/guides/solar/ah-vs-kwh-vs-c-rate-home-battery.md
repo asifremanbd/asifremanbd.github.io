@@ -73,11 +73,11 @@ Battery labels mix three different questions:
 
 ## The conversions
 
-<div class="fx">kWh      = V × Ah ÷ 1000
+<pre class="fx">kWh      = V × Ah ÷ 1000
 Ah       = kWh × 1000 ÷ V
 C-rate   = I ÷ Ah  =  kW ÷ kWh           (the same ratio both ways)
 Hours    ≈ 1 ÷ C-rate                    (full to empty, ideal battery)
-Max kW   = V × max continuous A ÷ 1000</div>
+Max kW   = V × max continuous A ÷ 1000</pre>
 
 ### Why Ah alone misleads
 
@@ -104,9 +104,9 @@ The battery with the smallest Ah figure holds the most energy. That's because it
 
 Three kWh figures describe the same battery. Salespeople like the first one, but your house only gets the third.
 
-<div class="fx">Nominal     48 V × 100 Ah            = 4.80 kWh
+<pre class="fx">Nominal     48 V × 100 Ah            = 4.80 kWh
 Usable      4.80 × 95 % DoD          = 4.56 kWh
-Delivered   4.56 × 95 % inverter     = 4.33 kWh at the socket</div>
+Delivered   4.56 × 95 % inverter     = 4.33 kWh at the socket</pre>
 
 **Depth of discharge (DoD)** is the share of the capacity you're allowed to use. Here the maker allows 95 %. Lead-acid is usually planned at about 50 % to protect its life, so a 100 Ah lead-acid battery behaves like 50 Ah. Some high-voltage makers print usable energy directly on the label, so check which figure you're reading before you multiply again.
 
@@ -134,8 +134,8 @@ Note the two notations: **C10** is a capacity measured over 10 hours. **0.1C** (
 
 Compare a 12 V, 100 Ah lead-acid battery with a 48 V, 100 Ah lithium one. Both are "100 Ah". I use a small inverter with 90 % efficiency.
 
-<div class="fx">Lead-acid   1.2 kWh × 50 % × 0.90 = 0.54 kWh → 0.54 ÷ 0.3 = 1.8 h
-Lithium     4.8 kWh × 95 % × 0.90 = 4.10 kWh → 4.10 ÷ 0.3 = 13.7 h</div>
+<pre class="fx">Lead-acid   1.2 kWh × 50 % × 0.90 = 0.54 kWh → 0.54 ÷ 0.3 = 1.8 h
+Lithium     4.8 kWh × 95 % × 0.90 = 4.10 kWh → 4.10 ÷ 0.3 = 13.7 h</pre>
 
 The Ah figure is the same, but the lithium battery runs the load more than seven times longer.
 
@@ -143,10 +143,10 @@ The Ah figure is the same, but the lithium battery runs the load more than seven
 
 One 48 V, 100 Ah module holds 4.8 kWh, and the load is 5 kW. Is one enough?
 
-<div class="fx">DC power     5 ÷ 0.95            = 5.26 kW
+<pre class="fx">DC power     5 ÷ 0.95            = 5.26 kW
 Current      5260 ÷ 48           = 110 A = 1.1C → above the 100 A limit
 Two modules  110 ÷ 2             = 55 A each = 0.55C → OK
-Run time     2 × 4.56 × 0.95 ÷ 5 = 1.7 h</div>
+Run time     2 × 4.56 × 0.95 ÷ 5 = 1.7 h</pre>
 
 One module fails on **power**, not on energy. The second one fixes the power and doubles the time. Copies of this module's datasheet recommend 50 A or 80 A depending on the version, so confirm the figure for the exact unit you buy.
 
@@ -154,8 +154,8 @@ One module fails on **power**, not on energy. The second one fixes the power and
 
 Three 51.2 V, 100 Ah modules hold 15.4 kWh. At midday the solar surplus is 6 kW. The datasheet recommends 50 A of charging per module between 10 and 35 °C, but only 20 A between 35 and 50 °C.
 
-<div class="fx">At 25 °C   3 × 50 A × 51.2 V = 7.7 kW → takes all 6 kW
-At 40 °C   3 × 20 A × 51.2 V = 3.1 kW → about half the surplus is exported or lost</div>
+<pre class="fx">At 25 °C   3 × 50 A × 51.2 V = 7.7 kW → takes all 6 kW
+At 40 °C   3 × 20 A × 51.2 V = 3.1 kW → about half the surplus is exported or lost</pre>
 
 The battery didn't get smaller. The tap did. An air-conditioned utility room is worth more here than a fourth module.
 

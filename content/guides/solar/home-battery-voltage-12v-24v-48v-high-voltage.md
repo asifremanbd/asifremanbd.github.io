@@ -92,21 +92,21 @@ The inverter sizes for 12, 24 and 48 V are Victron's preferred limits for batter
 
 ## How to choose
 
-<div class="fx">1  Inverter power     P = largest backup or peak load, kW
+<pre class="fx">1  Inverter power     P = largest backup or peak load, kW
 2  Battery current    I = P × 1000 ÷ (Vmin × η)
 3  Compare I with     the battery's maximum continuous current
                       the cable rating and voltage drop
                       the DC fuse or breaker
 4  Check              battery voltage range inside the inverter's battery range
-5  Check              both products on the approved compatibility list</div>
+5  Check              both products on the approved compatibility list</pre>
 
 Use **Vmin**, the battery voltage near empty, because that's when the current is highest. Use η of about 0.95 for the inverter if the datasheet doesn't give one.
 
 Example for 5 kW on a 48 V battery that goes down to 44.5 V:
 
-<div class="fx">I = 5000 ÷ (44.5 × 0.95) = 118 A         (not the 104 A of the simple formula)
+<pre class="fx">I = 5000 ÷ (44.5 × 0.95) = 118 A         (not the 104 A of the simple formula)
 Cable: 35 mm² is listed for 105 A → too small
-       50 mm² is listed for 150 A → OK    (Victron table, total length ≤ 5 m)</div>
+       50 mm² is listed for 150 A → OK    (Victron table, total length ≤ 5 m)</pre>
 
 The inverter manual has the last word on cable and fuse sizes.
 
@@ -120,17 +120,17 @@ I'd still choose 48 V if a lithium module fits the budget. One 48 V, 100 Ah modu
 
 ### 2. Two-storey house: 5 kW hybrid inverter
 
-<div class="fx">Two 48 V, 4.8 kWh modules in parallel = 9.6 kWh
+<pre class="fx">Two 48 V, 4.8 kWh modules in parallel = 9.6 kWh
 Current at 48 V:  5000 ÷ (48 × 0.95) = 110 A → 55 A per module
-Module limit:     100 A continuous → OK</div>
+Module limit:     100 A continuous → OK</pre>
 
 A single module would be overloaded: 110 A against a limit of 100 A. Two modules share the current, provided the cables to each are the same length.
 
 ### 3. Villa: 10 kW three-phase hybrid inverter
 
-<div class="fx">48 V:              10 000 ÷ 48    = 208 A   needs heavy cables and several modules
+<pre class="fx">48 V:              10 000 ÷ 48    = 208 A   needs heavy cables and several modules
 BYD HVM 16.6:      10 000 ÷ 307.2 = 32.6 A
-  near empty:      10 000 ÷ 240   = 41.7 A   limit 50 A → OK</div>
+  near empty:      10 000 ÷ 240   = 41.7 A   limit 50 A → OK</pre>
 
 High-voltage is the natural choice here. It has one slim battery cable, a three-phase inverter and 16.6 kWh in one tower.
 

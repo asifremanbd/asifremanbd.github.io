@@ -106,12 +106,12 @@ These are the limits of the supply. The house must stay below them with everythi
 
 ## How to size the main incomer
 
-<div class="fx">1  MD per phase    from the load schedule, after diversity
+<pre class="fx">1  MD per phase    from the load schedule, after diversity
 2  Single-phase    Ib = MD ÷ (230 × PF)
    Three-phase     Ib = MD ÷ (√3 × 400 × PF)     only if balanced
 3  Busiest phase   Ib,max = highest of L1, L2, L3
 4  Growth          Ib,design = Ib,max × margin    (I use 1.2 to 1.25)
-5  Incomer         Ib,design ≤ In ≤ Iz of the incoming cable</div>
+5  Incomer         Ib,design ≤ In ≤ Iz of the incoming cable</pre>
 
 The growth margin is my design habit, not a code value. Step 5 is the normal rule from [breaker sizing](/guides/electrical/size-circuit-breaker-from-load-current/). Before you order, also check three things:
 
@@ -139,7 +139,7 @@ Here is the same 129 A of load, shared out in two ways:
 | Good | 48 A | 42 A | 39 A | 8 A | 48 A |
 | Poor | 60 A | 35 A | 34 A | 26 A | 60 A |
 
-<div class="fx">IN = √(L1² + L2² + L3² − L1·L2 − L2·L3 − L3·L1)      same power factor on each phase</div>
+<pre class="fx">IN = √(L1² + L2² + L3² − L1·L2 − L2·L3 − L3·L1)      same power factor on each phase</pre>
 
 With a 25 % margin, the good split needs 60 A, so a 63 A incomer works. The poor split needs 75 A, so you would buy 80 A for the same house.
 
@@ -151,18 +151,18 @@ With a 25 % margin, the good split needs 60 A, so a 63 A incomer works. The poor
 
 The load schedule gives 32 A after diversity: lighting, sockets, an induction hob and a washing machine, with gas heating.
 
-<div class="fx">Ib = 32 A          32 × 1.25 = 40 A
+<pre class="fx">Ib = 32 A          32 × 1.25 = 40 A
 Existing 60 A service fuse → enough
-Main switch: 100 A two-pole (the service fuse limits the current)</div>
+Main switch: 100 A two-pole (the service fuse limits the current)</pre>
 
 Single-phase, with no upgrade.
 
 ### 2. Two-storey house, UK, heat pump and EV charger
 
-<div class="fx">Base house after diversity        35 A
+<pre class="fx">Base house after diversity        35 A
 Heat pump, 3 kW electrical        13 A
 EV charger, 7.4 kW                32 A
-                        Total     80 A = 18.4 kVA</div>
+                        Total     80 A = 18.4 kVA</pre>
 
 That is exactly the limit of an 80 A service fuse, with nothing in reserve. There are two ways out:
 
@@ -175,11 +175,11 @@ I'd start with load management. I'd choose three-phase if the owners plan a seco
 
 Maximum demand is 36 kW at PF 0.9, from the [floor-area estimate](/guides/electrical/load-estimate-by-floor-area-w-per-m2/).
 
-<div class="fx">On one phase     36 000 ÷ (230 × 0.9)        = 174 A   not practical
+<pre class="fx">On one phase     36 000 ÷ (230 × 0.9)        = 174 A   not practical
 On three phases  36 000 ÷ (√3 × 400 × 0.9)   = 57.7 A per phase, if balanced
 Busiest phase 10 % above the average        = 63.5 A
 With 25 % growth                            = 79.4 A
-Incomer: 80 A would have no reserve → 100 A MCCB</div>
+Incomer: 80 A would have no reserve → 100 A MCCB</pre>
 
 Abu Dhabi's regulations ask for an MCCB or ACB as the main circuit-breaker at the connection point. The AC units are the largest loads here, so they go on the phases first and everything else fills the gaps.
 

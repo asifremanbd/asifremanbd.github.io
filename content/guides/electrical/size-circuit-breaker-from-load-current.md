@@ -70,7 +70,7 @@ Three-phase:   Ib = P ÷ (√3 × VL-L × PF)
 From kVA:      Ib = S ÷ V             (single-phase)
                Ib = S ÷ (√3 × VL-L)   (three-phase)</div>
 
-Quick factors (amps per kW):
+Quick factors (amps per kW; full charts in [kW to amps](/guides/electrical/kw-to-amps-230v-400v-120-240v/)):
 
 | Supply | PF 1.0 | PF 0.9 | PF 0.8 |
 |---|---|---|---|

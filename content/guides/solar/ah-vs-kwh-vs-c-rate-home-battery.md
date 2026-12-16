@@ -108,7 +108,7 @@ Three kWh figures describe the same battery. Salespeople like the first one, but
 Usable      4.80 × 95 % DoD          = 4.56 kWh
 Delivered   4.56 × 95 % inverter     = 4.33 kWh at the socket</pre>
 
-**Depth of discharge (DoD)** is the share of the capacity you're allowed to use. Here the maker allows 95 %. Lead-acid is usually planned at about 50 % to protect its life, so a 100 Ah lead-acid battery behaves like 50 Ah. Some high-voltage makers print usable energy directly on the label, so check which figure you're reading before you multiply again.
+**Depth of discharge (DoD)** is the share of the capacity you're allowed to use. Here the maker allows 95 %. Lead-acid is usually planned at about 50 % to protect its life, so a 100 Ah lead-acid battery behaves like 50 Ah. See [DoD, SoC and cycle life](/guides/solar/dod-soc-battery-cycle-life/). Some high-voltage makers print usable energy directly on the label, so check which figure you're reading before you multiply again.
 
 ## The small print: at which rate?
 

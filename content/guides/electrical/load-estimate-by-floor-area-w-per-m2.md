@@ -210,4 +210,4 @@ I'd start from the average, then compare it with the AC load the HVAC engineer g
 
 ## How I handle this on a remote project
 
-At scope and master blueprint stage I give the client and architect one page: area, density and source, the named big loads, the estimated demand and the supply it implies. That fixes the meter room, the incomer and the main-board space before anything else is drawn. When the per-floor drawings are done, the full load schedule replaces it, and the BOQ is priced from that.
+At scope and master blueprint stage I give the client and architect one page: area, density and source, the named big loads, the estimated demand and the supply it implies. That fixes the meter room, the incomer and the main-board space before anything else is drawn. When the per-floor drawings are done, the full load schedule replaces it, and the [BOQ](/guides/electrical/electrical-boq-smart-home-structure-columns/) is priced from that.

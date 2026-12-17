@@ -196,6 +196,7 @@ The plan shows AGM batteries for the gate, security and network, in a garage tha
 ## In a KNX smart home
 
 - **Read SoC and SoH.** Many hybrid inverters give both over Modbus. KNX shows SoC as a percentage (DPT 5.001). Record SoH once a month and you'll see the ageing curve before the client complains.
+- **Set the limits first.** See [low-voltage cut-off and SoC limits](/guides/solar/battery-low-voltage-cut-off-soc-limits/) for the values in the inverter.
 - **Change the reserve by season.** A higher minimum SoC in the months with outages, a lower one in summer. Let a KNX scene or schedule write it to the inverter, if the inverter allows it.
 - **Avoid deep discharge with load control.** When SoC falls to 30 %, KNX can switch off comfort loads. The battery stops at a gentle depth and the essential loads run longer.
 - **Cool the battery, not just the people.** A KNX temperature sensor next to the battery can start a fan or a small AC, and send an alarm above 35 °C.

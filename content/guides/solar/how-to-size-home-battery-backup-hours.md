@@ -135,7 +135,7 @@ The **backup reserve** is the state of charge the inverter keeps for outages:
 
 <pre class="fx">Reserve % = E battery ÷ capacity today + minimum SoC</pre>
 
-You have to choose between lower bills and longer backup. With a reserve of 80 %, only 20 % of the battery does daily solar work. If the client wants both, add the two needs together: backup energy **plus** evening energy.
+The minimum SoC is a separate setting; see [low-voltage cut-off and SoC limits](/guides/solar/battery-low-voltage-cut-off-soc-limits/). You have to choose between lower bills and longer backup. With a reserve of 80 %, only 20 % of the battery does daily solar work. If the client wants both, add the two needs together: backup energy **plus** evening energy.
 
 ## Worked examples
 

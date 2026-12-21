@@ -1,4 +1,22 @@
-{{ define "main" }}<span class="hl">automation · IoT · security · smart buildings</span>
-<h1>Hi, I'm Asif Reman</h1>
-<p>I help global projects plan and integrate automation, IoT, security and intelligent building technologies (KNX, DALI, smart homes and buildings) that stay simple to run and maintain.</p>
-<h2>Latest articles</h2>{{ range first 10 (where site.RegularPages "Section" "posts").ByDate.Reverse }}<div class="card"><p class="meta">{{ .Date.Format "2 Jan 2006" }}</p><h3 style="margin:.2em 0"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.description }}</p></div>{{ end }}{{ end }}
+{{ define "hero" }}<section class="story" id="story"><div class="stage">
+{{ range $i, $s := slice "morning" "noon" "storm" "sunset" "night" }}<img class="shot" src="{{ printf "/villa/%s.webp" $s | relURL }}" srcset="{{ printf "/villa/%s-sm.webp" $s | relURL }} 768w, {{ printf "/villa/%s.webp" $s | relURL }} 1344w" sizes="100vw" alt="{{ if eq $i 0 }}A smart villa with solar roof, pool and automated shading{{ end }}">{{ end }}
+<div class="intro wrap"><span class="hl">Asif Reman</span><h1>{{ site.Params.description }}</h1></div>
+<div class="caption"><h2 id="t">One villa. Every system connected.</h2><p id="s">Scroll to run through a day.</p><a id="l" href="{{ "/topics/knx-automation/" | relURL }}">Read about KNX &amp; automation →</a></div>
+<div class="actions"><a class="btn" href="{{ "/villa/" | relURL }}">Full experience</a><a class="btn ghost" href="#topics">Skip ↓</a></div><div class="bar"></div>
+</div></section>{{ end }}
+{{ define "main" }}
+<h2 id="topics">Explore by topic</h2>{{ partial "topic-cards.html" . }}
+<h2>Latest articles</h2><div class="grid">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p>
+<h2>Latest design guides</h2><div class="grid">{{ range first 6 (where site.RegularPages "Section" "guides").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/guides/" | relURL }}">All guides →</a></p>
+{{ end }}
+{{ define "scripts" }}<script>
+(()=>{const st=document.getElementById('story');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;st.classList.add('on');
+const base={{ "/topics/" | relURL }},stage=st.firstElementChild,im=[...st.querySelectorAll('.shot')],bg=['#c8d4de','#e9eef2','#9da4ab','#b9a7a6','#0a1322'],
+S=[['One villa. Every system connected.','Scroll to run through a day.','knx-automation','KNX & automation'],['The home follows the sun','Solar, batteries and shading work together.','solar-battery','solar & battery'],['Storm detected','Blinds retract, the pool stays covered, lights come on.','knx-automation','KNX & automation'],['Arriving home','Access, cameras and welcome lighting.','security-access','security & access'],['Good night','Everything that should be off is off.','electrical','electrical design']];
+let last=-1,q=false;const $=i=>document.getElementById(i);
+function draw(){q=false;const r=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,(62-r.top)/(r.height-stage.offsetHeight))),x=p*(im.length-1),n=Math.round(x);
+im.forEach((e,i)=>e.style.opacity=i<=Math.floor(x)?1:i===Math.ceil(x)?x-Math.floor(x):0);
+st.querySelector('.bar').style.width=p*100+'%';
+if(n!==last){last=n;stage.style.background=bg[n];stage.classList.toggle('dark',n===4);$('t').textContent=S[n][0];$('s').textContent=S[n][1];$('l').textContent='Read about '+S[n][3]+' →';$('l').href=base+S[n][2]+'/'}}
+const on=()=>{if(!q){q=true;requestAnimationFrame(draw)}};addEventListener('scroll',on,{passive:true});addEventListener('resize',on);draw()})();
+</script>{{ end }}

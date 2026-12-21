@@ -10,4 +10,4 @@ I'm Asif Reman, an automation, IoT and smart-building integrator. I help global 
 - Smart home and building automation consulting
 - Security and IoT integration
 
-**Get in touch:** message me on LinkedIn (Asif Reman) or on [Instagram](https://www.instagram.com/asifreman).
+**Find me:** LinkedIn (Asif Reman), [Instagram](https://www.instagram.com/asifreman) and [YouTube](https://www.youtube.com/@asifremanbd).

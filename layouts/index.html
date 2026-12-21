@@ -25,7 +25,7 @@
 {{ range $i,$e := $j.audience }}<div class="panel card{{ if eq $i 0 }} show{{ end }}"><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}</div></section>
 
 <section class="block cta" id="book"><h2>Discuss your project</h2><p>Bring a floor plan or a drawing.</p>
-<div class="row">{{ with site.Params.booking }}<a class="btn" href="{{ . }}">Book a meeting</a>{{ else }}<a class="btn" href="https://wa.me/{{ site.Params.whatsapp }}?text=Hi%20Asif%2C%20I%20would%20like%20to%20book%20a%20meeting%20about%20my%20project.">Book a meeting</a>{{ end }}<a class="btn ghost" href="https://wa.me/{{ site.Params.whatsapp }}">WhatsApp</a><a class="btn ghost" href="https://www.linkedin.com/in/asifreman/">LinkedIn</a></div></section>
+<div class="row">{{ with site.Params.booking }}<a class="btn" href="{{ . }}">Book a meeting</a>{{ else }}<a class="btn" href="https://wa.me/{{ site.Params.whatsapp }}?text=Hi%20Asif%2C%20I%20would%20like%20to%20book%20a%20meeting%20about%20my%20project.">Book a meeting</a>{{ end }}</div></section>
 
 <section class="block" id="articles"><span class="hl">Blog</span><h2>Latest articles</h2><div class="grid three">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></section>
 {{ end }}

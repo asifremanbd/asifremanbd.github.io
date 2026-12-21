@@ -70,6 +70,17 @@ footer.site{background:var(--navy);color:#aab4c8;margin-top:72px;padding:36px 0 
 .block.cta{margin-top:56px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px 24px}.cta h2{margin-top:0}.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 @media(max-width:960px){.grid.three,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid,.grid.three,.grid.four,.steps,.stats{grid-template-columns:minmax(0,1fr)}.block{padding-top:40px}}
+.map{background:var(--navy);border-radius:18px;padding:12px;margin:18px 0}.map svg{display:block;width:100%;height:auto}.land{fill:#22304d;stroke:#0b1426;stroke-width:.6}
+.pin{cursor:pointer}.pin circle{fill:var(--amber);stroke:#fff;stroke-width:1;opacity:.85}.pin:hover circle,.pin.sel circle{opacity:1;stroke-width:4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button,.tablist.steps button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:#fff;color:inherit;border-radius:99px;padding:8px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.quote[hidden]{display:none}.star{color:var(--amber-ink);font-weight:700;font-size:13px}.note{font-size:13px;color:var(--mut)}
+.band.stats{margin-top:8px}
+.tablist.steps{margin:0 0 14px}.tablist.steps button{border-radius:12px;text-align:left;border-top:4px solid var(--line)}.tablist.steps button i{display:block;font:800 22px Manrope,sans-serif;font-style:normal;color:var(--mut)}
+.tablist.steps button[aria-pressed=true]{border-top-color:var(--amber);background:var(--navy);color:#fff}
+.panel{display:none}.panel.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center}.panel img{width:100%;border-radius:10px}
+.sample{border:2px dashed var(--line);border-radius:12px;min-height:180px;display:grid;place-items:center;text-align:center;color:var(--mut);padding:16px}
+@media(max-width:800px){.reviews{grid-template-columns:minmax(0,1fr)}.panel.show{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 
 @media(max-width:600px){.grid,.grid.three,.grid.four,.steps,.stats{grid-template-columns:minmax(0,1fr)}}

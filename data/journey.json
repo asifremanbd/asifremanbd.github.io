@@ -1,0 +1,237 @@
+{
+ "steps": [
+  {
+   "title": "Scope",
+   "text": "Your electrical drawings and a call to agree what the building should do.",
+   "gets": [
+    "Room-by-room function list",
+    "Systems to include",
+    "Open questions for your architect"
+   ],
+   "done": ""
+  },
+  {
+   "title": "BOQ",
+   "text": "A bill of quantities on your chosen brand.",
+   "gets": [
+    "Devices per room",
+    "Quantities and part numbers",
+    "Options to fit the budget"
+   ],
+   "done": ""
+  },
+  {
+   "title": "Drawings",
+   "text": "Layouts and schematics your installer can build from.",
+   "gets": [
+    "Wiring and device layouts",
+    "Cabinet planning and riser diagrams",
+    "CCTV, alarm, intercom and data points"
+   ],
+   "done": "Done before: ELV security design for a 30-floor hotel; BMS architecture for a commercial high-rise."
+  },
+  {
+   "title": "Installer support",
+   "text": "Answers while the installation is under way.",
+   "gets": [
+    "Cable and back box questions",
+    "Changes marked on the drawings",
+    "As-built drawings"
+   ],
+   "done": ""
+  },
+  {
+   "title": "Programming",
+   "text": "Configuration and testing, remotely with someone on site for the physical connections.",
+   "gets": [
+    "ETS project or controller configuration",
+    "Scenes and schedules tested",
+    "Handover notes"
+   ],
+   "done": "Done before: KNX and DALI hotel guest room control; stage turntable control over Modbus TCP."
+  }
+ ],
+ "audience": [
+  {
+   "title": "Homeowners & DIY builders",
+   "text": "Planning your own smart home and want to get the wiring right first time.",
+   "gets": [
+    "A plan before the walls close",
+    "A shopping list on your brand",
+    "Programming help when you are ready"
+   ]
+  },
+  {
+   "title": "Electricians",
+   "text": "You install; the automation design and programming come to you ready.",
+   "gets": [
+    "Wiring and cabinet drawings",
+    "Device list",
+    "Remote programming support"
+   ]
+  },
+  {
+   "title": "Architects",
+   "text": "Smart systems planned into your drawings from the start.",
+   "gets": [
+    "ELV and control layouts on your DWGs",
+    "Space and cabinet requirements",
+    "Coordination notes"
+   ]
+  },
+  {
+   "title": "Facility managers",
+   "text": "See and control building equipment in one place.",
+   "gets": [
+    "BMS architecture",
+    "Modbus and BACnet dashboards",
+    "Documentation of what is installed"
+   ]
+  },
+  {
+   "title": "System integrators",
+   "text": "Extra design and programming hands for your smart home jobs.",
+   "gets": [
+    "Drawings and BOQs",
+    "ETS and controller programming",
+    "Predictive Wi-Fi reports"
+   ]
+  },
+  {
+   "title": "Consultants",
+   "text": "Low-current design packages for your projects.",
+   "gets": [
+    "ELV design and BOQ",
+    "Riser and schematic diagrams",
+    "BMS and hotel room management"
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "c": "uk",
+   "s": 5,
+   "t": "Great professionalism work and fully deployment dashboard with all requirements, in addition to valuable communication anytime with latest update and patience."
+  },
+  {
+   "c": "uk",
+   "s": 5,
+   "t": "Great Job. Responsive and did a great job"
+  },
+  {
+   "c": "uk",
+   "s": 5,
+   "t": "Extremely easy to work with. Looking forward to the next project."
+  },
+  {
+   "c": "uk",
+   "s": 5,
+   "t": "Helpful and informative. Highly recommend"
+  },
+  {
+   "c": "us",
+   "s": 5,
+   "t": "DELIVERED exceptional work with impeccable documentation and zero bugs, truly exceeding expectations."
+  },
+  {
+   "c": "us",
+   "s": 5,
+   "t": "Responded in a timely manner and was very patient."
+  },
+  {
+   "c": "us",
+   "s": 5,
+   "t": "He is highly professional and knows his work very well"
+  },
+  {
+   "c": "us",
+   "s": 4.7,
+   "t": "Was very cooperative and quick. Would work with again."
+  },
+  {
+   "c": "np",
+   "s": 5,
+   "t": "Went far beyond a typical BOQ delivery by providing complete wiring layouts, cabinet planning, conduit sizing guidance..."
+  },
+  {
+   "c": "np",
+   "s": 5,
+   "t": "Thanks for the refined BOQ. This looks good and much better balanced."
+  },
+  {
+   "c": "np",
+   "s": 5,
+   "t": "Clear, optimized KNX design with strong technical support and excellent communication throughout."
+  },
+  {
+   "c": "ng",
+   "s": 4,
+   "t": "Understands the requirements and I will do more with him in the future"
+  },
+  {
+   "c": "ng",
+   "s": 4.3,
+   "t": "Will like to work with him again"
+  },
+  {
+   "c": "ng",
+   "s": 4,
+   "t": "We could expedite the process"
+  },
+  {
+   "c": "ie",
+   "s": 5,
+   "t": "Brillant delivery,timescale and feedback"
+  },
+  {
+   "c": "ie",
+   "s": 5,
+   "t": "Thanks Asif Onto the next project"
+  },
+  {
+   "c": "ch",
+   "s": 5,
+   "t": "For my Swiss project, he invested significant time in understanding the local electrical regulations and updating the design to ensure compliance."
+  },
+  {
+   "c": "ae",
+   "s": 5,
+   "t": "Delivery was thorough and all our requirements were considered while building them."
+  },
+  {
+   "c": "in",
+   "s": 5,
+   "t": "He has deep expertise in this field. Surely will work with him again."
+  },
+  {
+   "c": "ao",
+   "s": 4.7,
+   "t": "This exceeded my expectations for the amount of time it took and still I've received a detailed and professional project in the end."
+  },
+  {
+   "c": "bg",
+   "s": 5,
+   "t": "The perfect professional."
+  },
+  {
+   "c": "se",
+   "s": 5,
+   "t": "Clear structure of demand."
+  },
+  {
+   "c": "cy",
+   "s": 5,
+   "t": "Excellent work!"
+  },
+  {
+   "c": "sa",
+   "s": 5,
+   "t": "Showcasing incredible attention to detail, which made the project shine."
+  },
+  {
+   "c": "fr",
+   "s": 5,
+   "t": "very good work"
+  }
+ ]
+}

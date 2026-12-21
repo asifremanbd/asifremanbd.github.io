@@ -9,24 +9,25 @@
 <p class="lead">From the first drawing to the last programmed scene: design, documentation and programming that stay simple to run and maintain.</p>
 <div class="grid three">{{ range $d.services }}<div class="card"><h3>{{ .title }}</h3><p>{{ .text }}</p><p class="tags">{{ .tags }}</p></div>{{ end }}</div></section>
 
-<section class="block"><span class="hl">How it works</span><h2>Five clear steps</h2>
-<ol class="steps">{{ range $d.steps }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}</ol></section>
+{{ $j := site.Data.journey }}{{ $m := site.Data.worldmap }}
+<section class="block" id="clients"><span class="hl">Where I work</span><h2>Clients in 14 countries</h2>
+<div class="stats band"><div><b>14</b><span>countries</span></div><div><b>4.8★</b><span>average from 26 Fiverr reviews</span></div><div><b>20 of 26</b><span>reviews are a full 5★</span></div></div>
+<div class="map"><svg viewBox="0 0 1000 460" role="img" aria-label="World map of client countries"><path class="land" d="{{ $m.land }}"/>{{ range $m.pins }}<g class="pin" data-c="{{ .id }}" data-name="{{ .name }}" data-n="{{ .n }}" transform="translate({{ .x }} {{ .y }})"><circle r="{{ add 5 (mul .n 1.6) }}"/><title>{{ .name }}: {{ .n }}</title></g>{{ end }}</svg></div>
+<div class="chips" id="cc"><button type="button" data-c="" aria-pressed="true">All countries</button>{{ range sort $m.pins "n" "desc" }}<button type="button" data-c="{{ .id }}" aria-pressed="false">{{ .name }} <b>{{ .n }}</b></button>{{ end }}</div>
+<div class="reviews" id="rv" aria-live="polite">{{ range $j.reviews }}<figure class="card quote" data-c="{{ .c }}"><span class="star">★ {{ .s }}</span><blockquote>{{ .t }}</blockquote><figcaption>{{ range where $m.pins "id" .c }}Client, {{ .name }}{{ end }}</figcaption></figure>{{ end }}</div>
+<p class="note">Country figures count Fiverr reviews, as of December 2026. <a href="https://www.fiverr.com/asifremanbd?public_mode=true">Check them on Fiverr →</a></p></section>
 
-<section class="block"><span class="hl">Who it is for</span><h2>Built around your project</h2>
-<div class="grid four">{{ range $d.audience }}<div class="card"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div></section>
+<section class="block" id="how"><span class="hl">How it works</span><h2>Five clear steps</h2><p class="lead">Select a step to see what you receive.</p>
+<div class="tabs" data-tabs><div class="tablist steps">{{ range $i,$e := $j.steps }}<button type="button" aria-pressed="{{ eq $i 0 }}"><i>0{{ add $i 1 }}</i>{{ .title }}</button>{{ end }}</div>
+{{ range $i,$e := $j.steps }}<div class="panel card{{ if eq $i 0 }} show{{ end }}"><div><h3>{{ .title }}</h3><p>{{ .text }}</p><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul>{{ with .done }}<p class="tags">{{ . }}</p>{{ end }}</div>
+{{ $f := printf "samples/step-%d.webp" (add $i 1) }}{{ if fileExists (printf "static/%s" $f) }}<img src="{{ $f | relURL }}" alt="Sample {{ .title }}" loading="lazy">{{ else }}<div class="sample">Sample {{ .title | lower }} will appear here</div>{{ end }}</div>{{ end }}</div></section>
 
-<section class="block band"><div class="stats">
-<div><b>13+</b><span>years in technology projects</span></div><div><b>12</b><span>countries served as a freelancer</span></div><div><b>4.8★</b><span>from 24 Fiverr reviews</span></div></div></section>
+<section class="block" id="who"><span class="hl">Who it is for</span><h2>Which one are you?</h2>
+<div class="tabs" data-tabs><div class="tablist chips">{{ range $i,$e := $j.audience }}<button type="button" aria-pressed="{{ eq $i 0 }}">{{ .title }}</button>{{ end }}</div>
+{{ range $i,$e := $j.audience }}<div class="panel card{{ if eq $i 0 }} show{{ end }}"><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}</div></section>
 
-<section class="block"><span class="hl">Selected work</span><h2>Design portfolio</h2>
-<div class="grid three">{{ range $d.work }}<div class="card"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div></section>
-
-<section class="block"><span class="hl">Client feedback</span><h2>What clients said</h2>
-<div class="grid three">{{ range $d.quotes }}<figure class="card quote"><blockquote>{{ .text }}</blockquote><figcaption>{{ .who }}</figcaption></figure>{{ end }}</div>
-<p><a href="https://www.fiverr.com/asifremanbd?public_mode=true">Read the reviews on Fiverr →</a></p></section>
-
-<section class="block cta"><h2>Have a floor plan or a drawing?</h2><p>Message me on WhatsApp or LinkedIn.</p>
-<div class="row"><a class="btn" href="https://wa.me/8801719296953">WhatsApp</a><a class="btn ghost" href="https://www.linkedin.com/in/asifreman/">LinkedIn</a></div></section>
+<section class="block cta" id="book"><h2>Discuss your project</h2><p>Bring a floor plan or a drawing.</p>
+<div class="row">{{ with site.Params.booking }}<a class="btn" href="{{ . }}">Book a meeting</a>{{ else }}<a class="btn" href="https://wa.me/{{ site.Params.whatsapp }}?text={{ "Hi Asif, I would like to book a meeting about my project." | urlquery | safeURL }}">Book a meeting</a>{{ end }}<a class="btn ghost" href="https://wa.me/{{ site.Params.whatsapp }}">WhatsApp</a><a class="btn ghost" href="https://www.linkedin.com/in/asifreman/">LinkedIn</a></div></section>
 
 <section class="block" id="articles"><span class="hl">Blog</span><h2>Latest articles</h2><div class="grid three">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></section>
 {{ end }}
@@ -40,4 +41,4 @@ im.forEach((e,i)=>e.style.opacity=i<=Math.floor(x)?1:i===Math.ceil(x)?x-Math.flo
 st.querySelector('.bar').style.width=p*100+'%';
 if(n!==last){last=n;stage.style.background=bg[n];stage.classList.toggle('dark',n===4);$('t').textContent=S[n][0];$('s').textContent=S[n][1]}}
 const on=()=>{if(!q){q=true;requestAnimationFrame(draw)}};addEventListener('scroll',on,{passive:true});addEventListener('resize',on);draw()})();
-</script>{{ end }}
+</script><script src="{{ "js/home.js" | relURL }}" defer></script>{{ end }}

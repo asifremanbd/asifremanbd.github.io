@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head>{{ partial "head.html" . }}</head><body>
 <header class="site"><div class="wrap"><a class="brand" href="{{ "/" | relURL }}">Asif Reman</a>
-<nav><a href="{{ "/topics/" | relURL }}">Topics</a><a href="{{ "/guides/" | relURL }}">Guides</a><a href="{{ "/posts/" | relURL }}">Articles</a><a href="{{ "/villa/" | relURL }}">Villa</a><a href="{{ "/about/" | relURL }}">About</a></nav></div></header>
+<nav><a href="{{ "/" | relURL }}#services">Services</a><a href="{{ "/guides/" | relURL }}">Guides</a><a href="{{ "/posts/" | relURL }}">Articles</a><a href="{{ "/villa/" | relURL }}">Villa</a><a href="{{ "/about/" | relURL }}">About</a></nav></div></header>
 {{ block "hero" . }}{{ end }}
-<main class="wrap{{ if or .IsPage (and (eq .Section "guides") (not .IsHome)) }} narrow{{ end }}">{{ block "main" . }}{{ end }}</main>
+<main class="wrap{{ if .IsHome }} home{{ end }}{{ if or .IsPage (and (eq .Section "guides") (not .IsHome)) }} narrow{{ end }}">{{ block "main" . }}{{ end }}</main>
 <footer class="site"><div class="wrap"><strong>Asif Reman</strong><br>{{ site.Params.description }}<br>
 <a href="https://www.youtube.com/@asifremanbd">YouTube</a> · <a href="https://www.instagram.com/asifreman">Instagram</a> · <a href="https://www.pinterest.com/asifreman">Pinterest</a>{{ with site.Params.linkedin }} · <a href="{{ . }}">LinkedIn</a>{{ end }}{{ with site.Params.email }} · <a href="mailto:{{ . }}">Email</a>{{ end }}{{ with site.Params.whatsapp }} · <a href="https://wa.me/{{ . }}">WhatsApp</a>{{ end }} · <a href="{{ "/index.xml" | relURL }}">RSS</a></div></footer>
 {{ block "scripts" . }}{{ end }}

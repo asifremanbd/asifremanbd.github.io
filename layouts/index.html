@@ -1,22 +1,43 @@
 {{ define "hero" }}<section class="story" id="story"><div class="stage">
 {{ range $i, $s := slice "morning" "noon" "storm" "sunset" "night" }}<img class="shot" src="{{ printf "/villa/%s.webp" $s | relURL }}" srcset="{{ printf "/villa/%s-sm.webp" $s | relURL }} 768w, {{ printf "/villa/%s.webp" $s | relURL }} 1344w" sizes="100vw" alt="{{ if eq $i 0 }}A smart villa with solar roof, pool and automated shading{{ end }}">{{ end }}
-<div class="intro wrap"><span class="hl">Asif Reman</span><h1>{{ site.Params.description }}</h1></div>
-<div class="caption"><h2 id="t">One villa. Every system connected.</h2><p id="s">Scroll to run through a day.</p><a id="l" href="{{ "/topics/knx-automation/" | relURL }}">Read about KNX &amp; automation →</a></div>
-<div class="actions"><a class="btn" href="{{ "/villa/" | relURL }}">Full experience</a><a class="btn ghost" href="#topics">Skip ↓</a></div><div class="bar"></div>
+<div class="intro wrap"><span class="hl">Asif Reman · Smart home &amp; building systems</span><h1>{{ site.Params.description }}</h1></div>
+<div class="caption"><h2 id="t">One villa. Every system connected.</h2><p id="s">Scroll to run through a day.</p></div>
+<div class="actions"><a class="btn" href="#services">See services</a><a class="btn ghost" href="{{ "/villa/" | relURL }}">Full experience</a></div><div class="bar"></div>
 </div></section>{{ end }}
-{{ define "main" }}
-<h2 id="topics">Explore by topic</h2>{{ partial "topic-cards.html" . }}
-<h2>Latest articles</h2><div class="grid">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p>
-<h2>Latest design guides</h2><div class="grid">{{ range first 6 (where site.RegularPages "Section" "guides").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/guides/" | relURL }}">All guides →</a></p>
+{{ define "main" }}{{ $d := site.Data.home }}
+<section id="services" class="block"><span class="hl">Services</span><h2>One designer for every system in the building</h2>
+<p class="lead">From the first drawing to the last programmed scene: design, documentation and programming that stay simple to run and maintain.</p>
+<div class="grid three">{{ range $d.services }}<div class="card"><h3>{{ .title }}</h3><p>{{ .text }}</p><p class="tags">{{ .tags }}</p></div>{{ end }}</div></section>
+
+<section class="block"><span class="hl">How it works</span><h2>Five clear steps</h2>
+<ol class="steps">{{ range $d.steps }}<li><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}</ol></section>
+
+<section class="block"><span class="hl">Who it is for</span><h2>Built around your project</h2>
+<div class="grid four">{{ range $d.audience }}<div class="card"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div></section>
+
+<section class="block band"><div class="stats">
+<div><b>13+</b><span>years in technology projects</span></div><div><b>12</b><span>countries served as a freelancer</span></div><div><b>4.8★</b><span>from 24 Fiverr reviews</span></div></div></section>
+
+<section class="block"><span class="hl">Selected work</span><h2>Design portfolio</h2>
+<div class="grid three">{{ range $d.work }}<div class="card"><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}</div></section>
+
+<section class="block"><span class="hl">Client feedback</span><h2>What clients said</h2>
+<div class="grid three">{{ range $d.quotes }}<figure class="card quote"><blockquote>{{ .text }}</blockquote><figcaption>{{ .who }}</figcaption></figure>{{ end }}</div>
+<p><a href="https://www.fiverr.com/asifremanbd?public_mode=true">Read the reviews on Fiverr →</a></p></section>
+
+<section class="block cta"><h2>Have a floor plan or a drawing?</h2><p>Message me on WhatsApp or LinkedIn.</p>
+<div class="row"><a class="btn" href="https://wa.me/8801719296953">WhatsApp</a><a class="btn ghost" href="https://www.linkedin.com/in/asifreman/">LinkedIn</a></div></section>
+
+<section class="block" id="articles"><span class="hl">Blog</span><h2>Latest articles</h2><div class="grid three">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></section>
 {{ end }}
 {{ define "scripts" }}<script>
 (()=>{const st=document.getElementById('story');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;st.classList.add('on');
-const base={{ "/topics/" | relURL }},stage=st.firstElementChild,im=[...st.querySelectorAll('.shot')],bg=['#c8d4de','#e9eef2','#9da4ab','#b9a7a6','#0a1322'],
-S=[['One villa. Every system connected.','Scroll to run through a day.','knx-automation','KNX & automation'],['The home follows the sun','Solar, batteries and shading work together.','solar-battery','solar & battery'],['Storm detected','Blinds retract, the pool stays covered, lights come on.','knx-automation','KNX & automation'],['Arriving home','Access, cameras and welcome lighting.','security-access','security & access'],['Good night','Everything that should be off is off.','electrical','electrical design']];
+const stage=st.firstElementChild,im=[...st.querySelectorAll('.shot')],bg=['#c8d4de','#e9eef2','#9da4ab','#b9a7a6','#0a1322'],
+S=[['One villa. Every system connected.','Scroll to run through a day.'],['The home follows the sun','Solar, batteries and shading work together.'],['Storm detected','Blinds retract, the pool stays covered, lights come on.'],['Arriving home','Access, cameras and welcome lighting.'],['Good night','Everything that should be off is off.']];
 let last=-1,q=false;const $=i=>document.getElementById(i);
 function draw(){q=false;const r=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,(62-r.top)/(r.height-stage.offsetHeight))),x=p*(im.length-1),n=Math.round(x);
 im.forEach((e,i)=>e.style.opacity=i<=Math.floor(x)?1:i===Math.ceil(x)?x-Math.floor(x):0);
 st.querySelector('.bar').style.width=p*100+'%';
-if(n!==last){last=n;stage.style.background=bg[n];stage.classList.toggle('dark',n===4);$('t').textContent=S[n][0];$('s').textContent=S[n][1];$('l').textContent='Read about '+S[n][3]+' →';$('l').href=base+S[n][2]+'/'}}
+if(n!==last){last=n;stage.style.background=bg[n];stage.classList.toggle('dark',n===4);$('t').textContent=S[n][0];$('s').textContent=S[n][1]}}
 const on=()=>{if(!q){q=true;requestAnimationFrame(draw)}};addEventListener('scroll',on,{passive:true});addEventListener('resize',on);draw()})();
 </script>{{ end }}

@@ -5,6 +5,8 @@ enableRobotsTXT = true
 [params]
 description = "Helping global projects integrate automation, IoT, security, and intelligent building technologies."
 author = "Asif Reman"
+linkedin = "https://www.linkedin.com/in/asifreman/"
+whatsapp = "8801719296953"
 [outputs]
 home = ["HTML", "RSS", "llms"]
 [outputFormats.llms]

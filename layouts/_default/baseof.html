@@ -3,7 +3,14 @@
 <nav><a href="{{ "/" | relURL }}#services">Services</a><a href="{{ "/guides/" | relURL }}">Guides</a><a href="{{ "/posts/" | relURL }}">Articles</a><a href="{{ "/villa/" | relURL }}">Villa</a><a href="{{ "/about/" | relURL }}">About</a></nav></div></header>
 {{ block "hero" . }}{{ end }}
 <main class="wrap{{ if .IsHome }} home{{ end }}{{ if or .IsPage (and (eq .Section "guides") (not .IsHome)) }} narrow{{ end }}">{{ block "main" . }}{{ end }}</main>
-<footer class="site"><div class="wrap"><strong>Asif Reman</strong><br>{{ site.Params.description }}<br>
-<a href="https://www.youtube.com/@asifremanbd">YouTube</a> · <a href="https://www.instagram.com/asifreman">Instagram</a> · <a href="https://www.pinterest.com/asifreman">Pinterest</a>{{ with site.Params.linkedin }} · <a href="{{ . }}">LinkedIn</a>{{ end }}{{ with site.Params.email }} · <a href="mailto:{{ . }}">Email</a>{{ end }}{{ with site.Params.whatsapp }} · <a href="https://wa.me/{{ . }}">WhatsApp</a>{{ end }} · <a href="{{ "/index.xml" | relURL }}">RSS</a></div></footer>
+<footer class="site"><div class="wrap">
+<div class="foot">
+<div class="about"><strong>Asif Reman</strong><p>{{ site.Params.description }}</p>{{ with site.Params.booking }}<a class="btn" href="{{ . }}">Book a meeting</a>{{ end }}</div>
+<nav aria-label="Services"><h2>Services</h2>{{ range site.Data.home.services }}<a href="{{ "/" | relURL }}#services">{{ .title }}</a>{{ end }}</nav>
+<nav aria-label="Explore"><h2>Explore</h2><a href="{{ "/guides/" | relURL }}">Guides</a><a href="{{ "/posts/" | relURL }}">Articles</a><a href="{{ "/villa/" | relURL }}">Smart villa</a><a href="{{ "/about/" | relURL }}">About</a><a href="{{ "/index.xml" | relURL }}">RSS feed</a></nav>
+<nav aria-label="Contact"><h2>Contact</h2>{{ with site.Params.whatsapp }}<a href="https://wa.me/{{ . }}">WhatsApp +880 1719-296953</a>{{ end }}{{ with site.Params.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}{{ with site.Params.email }}<a href="mailto:{{ . }}">Email</a>{{ end }}<a href="https://www.fiverr.com/asifremanbd?public_mode=true">Fiverr</a><a href="https://www.youtube.com/@asifremanbd">YouTube</a><a href="https://www.instagram.com/asifreman">Instagram</a><a href="https://www.pinterest.com/asifreman">Pinterest</a></nav>
+</div>
+<div class="legal"><span>© {{ now.Year }} Asif Reman, Dhaka, Bangladesh</span><a href="#">Back to top</a></div>
+</div></footer>
 {{ block "scripts" . }}{{ end }}
 </body></html>

@@ -11,21 +11,38 @@
 
 {{ $j := site.Data.journey }}{{ $m := site.Data.worldmap }}
 <section class="block" id="clients"><span class="hl">Where I work</span><h2>Clients in 14 countries</h2>
-<div class="stats band"><div><b>14</b><span>countries</span></div><div><b>4.8★</b><span>rating on Fiverr</span></div><div><b>50+</b><span>projects delivered</span></div></div>
-<div class="map"><svg viewBox="0 0 1000 460" role="img" aria-label="World map of client countries"><path class="land" d="{{ $m.land }}"/>{{ range $m.pins }}<g class="pin" transform="translate({{ .x }} {{ .y }})"><circle r="7"/><title>{{ .name }}</title></g>{{ end }}</svg></div>
-<p><a href="https://www.fiverr.com/asifremanbd?public_mode=true">Read client reviews on Fiverr →</a></p></section>
+<div class="reach">
+<dl class="counts">
+<div><dt data-count="14">14</dt><dd>countries I have delivered projects to</dd></div>
+<div><dt data-count="4.8" data-suffix="★">4.8★</dt><dd>rating on <a href="https://www.fiverr.com/asifremanbd?public_mode=true">Fiverr. Read the client reviews</a></dd></div>
+<div><dt data-count="50" data-suffix="+">50+</dt><dd>projects delivered</dd></div>
+</dl>
+<figure class="routes"><svg viewBox="185 55 605 285" role="img" aria-label="World map with lines from Dhaka to client countries">
+<defs><pattern id="dots" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="2.7" cy="2.7" r="1.45"/></pattern></defs>
+<path class="land" d="{{ $m.land }}" fill="url(#dots)"/>
+{{ range $i, $p := $m.pins }}{{ $mx := div (add 749.0 $p.x) 2.0 }}{{ $dx := sub 749.0 $p.x }}{{ $my := sub (div (add 206.0 $p.y) 2.0) (mul $dx 0.22) }}<path class="arc" style="--d:{{ $i }}" pathLength="1" d="M749 206Q{{ $mx }} {{ $my }} {{ $p.x }} {{ $p.y }}"/><g class="pin" style="--d:{{ $i }}"><circle cx="{{ $p.x }}" cy="{{ $p.y }}" r="4.5"/><title>{{ $p.name }}</title></g>{{ end }}
+<g class="hq"><circle cx="749" cy="206" r="7"/><text x="749" y="228">Dhaka</text></g>
+</svg><figcaption>Designed in Dhaka, delivered remotely.</figcaption></figure>
+</div></section>
 
-<section class="block" id="how"><span class="hl">How it works</span><h2>Five clear steps</h2><p class="lead">Select a step to see what you receive.</p>
-<div class="tabs" data-tabs><div class="tablist steps">{{ range $i,$e := $j.steps }}<button type="button" aria-pressed="{{ eq $i 0 }}"><i>0{{ add $i 1 }}</i>{{ .title }}</button>{{ end }}</div>
-{{ range $i,$e := $j.steps }}<div class="panel card{{ if eq $i 0 }} show{{ end }}"><div><h3>{{ .title }}</h3><p>{{ .text }}</p><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul>{{ with .done }}<p class="tags">{{ . }}</p>{{ end }}</div>
-{{ $f := printf "samples/step-%d.webp" (add $i 1) }}{{ if fileExists (printf "static/%s" $f) }}<figure><a href="{{ $f | relURL }}" target="_blank" rel="noopener"><img src="{{ $f | relURL }}" alt="Sample {{ .title }}" loading="lazy"></a><figcaption>Sample from a real project, client details removed. Click to enlarge.</figcaption></figure>{{ else }}<div class="sample">Sample {{ .title | lower }} will appear here</div>{{ end }}</div>{{ end }}</div></section>
+<section class="block" id="how"><span class="hl">How it works</span><h2>Five clear steps</h2><p class="lead">What happens, and what you receive at each stage.</p>
+<div class="flow"><ol>{{ range $i,$e := $j.steps }}{{ $f := printf "samples/step-%d.webp" (add $i 1) }}<li><b>{{ add $i 1 }}</b><h3>{{ .title }}</h3><p>{{ .text }}</p><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul>{{ with .done }}<p class="done">{{ . }}</p>{{ end }}
+<a class="inline" href="{{ $f | relURL }}" target="_blank" rel="noopener"><img src="{{ $f | relURL }}" alt="Sample: {{ .title }}" loading="lazy"></a></li>{{ end }}</ol>
+<div class="sheetcol"><div class="sheet">{{ range $i,$e := $j.steps }}{{ $f := printf "samples/step-%d.webp" (add $i 1) }}<a href="{{ $f | relURL }}" target="_blank" rel="noopener"{{ if eq $i 0 }} class="show"{{ end }}><img src="{{ $f | relURL }}" alt="Sample: {{ .title }}"></a>{{ end }}
+<p><span>Sample from a real project, client details removed</span><strong>{{ (index $j.steps 0).title }}</strong></p></div></div></div></section>
 
 <section class="block" id="who"><span class="hl">Who it is for</span><h2>Which one are you?</h2>
 <div class="tabs" data-tabs><div class="tablist chips">{{ range $i,$e := $j.audience }}<button type="button" aria-pressed="{{ eq $i 0 }}">{{ .title }}</button>{{ end }}</div>
 {{ range $i,$e := $j.audience }}<div class="panel card{{ if eq $i 0 }} show{{ end }}"><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}</div></section>
 
-<section class="block cta" id="book"><h2>Discuss your project</h2><p>Bring a floor plan or a drawing.</p>
-<div class="row">{{ with site.Params.booking }}<a class="btn" href="{{ . }}">Book a meeting</a>{{ else }}<a class="btn" href="https://wa.me/{{ site.Params.whatsapp }}?text=Hi%20Asif%2C%20I%20would%20like%20to%20book%20a%20meeting%20about%20my%20project.">Book a meeting</a>{{ end }}</div></section>
+<section class="block" id="book"><div class="book">
+<div class="ask"><h2>Discuss your project</h2><p>Bring a floor plan or a drawing. We look at it together and agree what the building should do.</p>
+{{ with site.Params.booking }}<a class="btn dark" href="{{ . }}">Book a meeting</a>{{ end }}</div>
+<dl class="facts">
+<div><dt>Length</dt><dd>30 minutes on Google Meet</dd></div>
+<div><dt>When</dt><dd>Sunday to Thursday, 3 to 9 pm in Dhaka (GMT+6)<small id="localtime" hidden></small></dd></div>
+<div><dt>Have ready</dt><dd>A floor plan, electrical drawing or a list of rooms</dd></div>
+</dl></div></section>
 
 <section class="block" id="articles"><span class="hl">Blog</span><h2>Latest articles</h2><div class="grid three">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></section>
 {{ end }}

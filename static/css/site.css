@@ -71,7 +71,7 @@ footer.site{background:var(--navy);color:#aab4c8;margin-top:72px;padding:36px 0 
 @media(max-width:960px){.grid.three,.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid,.grid.three,.grid.four,.steps,.stats{grid-template-columns:minmax(0,1fr)}.block{padding-top:40px}}
 .map{background:var(--navy);border-radius:18px;padding:12px;margin:18px 0}.map svg{display:block;width:100%;height:auto}.land{fill:#22304d;stroke:#0b1426;stroke-width:.6}
-.pin circle{fill:var(--amber);stroke:#fff;stroke-width:1.5}.countries{color:var(--mut);font-size:14px;font-weight:600;text-align:center}
+.pin circle{fill:var(--amber);stroke:#fff;stroke-width:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips button,.tablist.steps button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:#fff;color:inherit;border-radius:99px;padding:8px 14px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .band.stats{margin-top:8px}

@@ -13,7 +13,6 @@
 <section class="block" id="clients"><span class="hl">Where I work</span><h2>Clients in 14 countries</h2>
 <div class="stats band"><div><b>14</b><span>countries</span></div><div><b>4.8★</b><span>rating on Fiverr</span></div><div><b>50+</b><span>projects delivered</span></div></div>
 <div class="map"><svg viewBox="0 0 1000 460" role="img" aria-label="World map of client countries"><path class="land" d="{{ $m.land }}"/>{{ range $m.pins }}<g class="pin" transform="translate({{ .x }} {{ .y }})"><circle r="7"/><title>{{ .name }}</title></g>{{ end }}</svg></div>
-<p class="countries">{{ range $i,$e := $m.pins }}{{ if $i }} · {{ end }}{{ $e.name }}{{ end }}</p>
 <p><a href="https://www.fiverr.com/asifremanbd?public_mode=true">Read client reviews on Fiverr →</a></p></section>
 
 <section class="block" id="how"><span class="hl">How it works</span><h2>Five clear steps</h2><p class="lead">Select a step to see what you receive.</p>

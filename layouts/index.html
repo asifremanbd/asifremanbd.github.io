@@ -11,11 +11,10 @@
 
 {{ $j := site.Data.journey }}{{ $m := site.Data.worldmap }}
 <section class="block" id="clients"><span class="hl">Where I work</span><h2>Clients in 14 countries</h2>
-<div class="stats band"><div><b>14</b><span>countries</span></div><div><b>4.8★</b><span>average from 26 Fiverr reviews</span></div><div><b>20 of 26</b><span>reviews are a full 5★</span></div></div>
-<div class="map"><svg viewBox="0 0 1000 460" role="img" aria-label="World map of client countries"><path class="land" d="{{ $m.land }}"/>{{ range $m.pins }}<g class="pin" data-c="{{ .id }}" data-name="{{ .name }}" data-n="{{ .n }}" transform="translate({{ .x }} {{ .y }})"><circle r="{{ add 5 (mul .n 1.6) }}"/><title>{{ .name }}: {{ .n }}</title></g>{{ end }}</svg></div>
-<div class="chips" id="cc"><button type="button" data-c="" aria-pressed="true">All countries</button>{{ range sort $m.pins "n" "desc" }}<button type="button" data-c="{{ .id }}" aria-pressed="false">{{ .name }} <b>{{ .n }}</b></button>{{ end }}</div>
-<div class="reviews" id="rv" aria-live="polite">{{ range $j.reviews }}<figure class="card quote" data-c="{{ .c }}"><span class="star">★ {{ .s }}</span><blockquote>{{ .t }}</blockquote><figcaption>{{ range where $m.pins "id" .c }}Client, {{ .name }}{{ end }}</figcaption></figure>{{ end }}</div>
-<p class="note">Country figures count Fiverr reviews, as of December 2026. <a href="https://www.fiverr.com/asifremanbd?public_mode=true">Check them on Fiverr →</a></p></section>
+<div class="stats band"><div><b>14</b><span>countries</span></div><div><b>4.8★</b><span>rating on Fiverr</span></div><div><b>50+</b><span>projects delivered</span></div></div>
+<div class="map"><svg viewBox="0 0 1000 460" role="img" aria-label="World map of client countries"><path class="land" d="{{ $m.land }}"/>{{ range $m.pins }}<g class="pin" transform="translate({{ .x }} {{ .y }})"><circle r="7"/><title>{{ .name }}</title></g>{{ end }}</svg></div>
+<p class="countries">{{ range $i,$e := $m.pins }}{{ if $i }} · {{ end }}{{ $e.name }}{{ end }}</p>
+<p><a href="https://www.fiverr.com/asifremanbd?public_mode=true">Read client reviews on Fiverr →</a></p></section>
 
 <section class="block" id="how"><span class="hl">How it works</span><h2>Five clear steps</h2><p class="lead">Select a step to see what you receive.</p>
 <div class="tabs" data-tabs><div class="tablist steps">{{ range $i,$e := $j.steps }}<button type="button" aria-pressed="{{ eq $i 0 }}"><i>0{{ add $i 1 }}</i>{{ .title }}</button>{{ end }}</div>

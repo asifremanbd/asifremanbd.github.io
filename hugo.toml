@@ -7,6 +7,7 @@ description = "Helping global projects integrate automation, IoT, security, and 
 author = "Asif Reman"
 linkedin = "https://www.linkedin.com/in/asifreman/"
 whatsapp = "8801719296953"
+booking = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3oHzbI9V3VivntSEI3kn0j3RcodWDASKThnKfFpGBjL0aRDAOkQ7JuAXUewPzP6DNu_OsLWjD7"
 [outputs]
 home = ["HTML", "RSS", "llms"]
 [outputFormats.llms]

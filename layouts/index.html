@@ -35,7 +35,7 @@
 const stage=st.firstElementChild,im=[...st.querySelectorAll('.shot')],bg=['#c8d4de','#e9eef2','#9da4ab','#b9a7a6','#0a1322'],
 S=[['One villa. Every system connected.','Scroll to run through a day.'],['The home follows the sun','Solar, batteries and shading work together.'],['Storm detected','Blinds retract, the pool stays covered, lights come on.'],['Arriving home','Access, cameras and welcome lighting.'],['Good night','Everything that should be off is off.']];
 let last=-1,q=false;const $=i=>document.getElementById(i);
-function draw(){q=false;const r=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,(62-r.top)/(r.height-stage.offsetHeight))),x=p*(im.length-1),n=Math.round(x);
+function draw(){q=false;const r=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,(62-r.top)/Math.max(1,r.height-stage.offsetHeight))),x=p*(im.length-1),n=Math.round(x);
 im.forEach((e,i)=>e.style.opacity=i<=Math.floor(x)?1:i===Math.ceil(x)?x-Math.floor(x):0);
 st.querySelector('.bar').style.width=p*100+'%';
 if(n!==last){last=n;stage.style.background=bg[n];stage.classList.toggle('dark',n===4);$('t').textContent=S[n][0];$('s').textContent=S[n][1]}}

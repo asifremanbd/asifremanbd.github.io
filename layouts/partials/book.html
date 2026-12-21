@@ -1,8 +1,17 @@
 <section class="block" id="book"><div class="book">
 <div class="ask"><h2>Discuss your project</h2><p>Bring a floor plan or a drawing. We look at it together and agree what the building should do.</p>
+<p class="len">30 minutes on Google Meet</p>
 {{ with site.Params.booking }}<a class="btn dark" href="{{ . }}">Book a meeting</a>{{ end }}</div>
-<dl class="facts">
-<div><dt>Length</dt><dd>30 minutes on Google Meet</dd></div>
-<div><dt>When</dt><dd>Sunday to Thursday, 3 to 9 pm in Dhaka (GMT+6)<small id="localtime" hidden></small></dd></div>
-<div><dt>Have ready</dt><dd>A floor plan, electrical drawing or a list of rooms</dd></div>
-</dl></div></section>
+<div class="plan">
+<p class="when">Sunday to Thursday, 3 to 9 pm in Dhaka (GMT+6)</p>
+<div class="picker" hidden>
+<h3>Which day suits you?</h3><div class="days" role="group" aria-label="Day"></div>
+<h3><label for="slot">What time?</label></h3><input id="slot" type="range" min="0" max="11" value="2">
+<div class="ends"><span>3 pm</span><span>Dhaka time</span><span>8:30 pm</span></div>
+<output class="readout" for="slot" aria-live="polite"><span><small>In Dhaka</small><b></b><em></em></span><span><small>Where you are</small><b></b><em></em></span></output>
+</div>
+<h3>What do you have ready?</h3>
+<div class="ready" role="group" aria-label="What you have ready">{{ range slice "Floor plan" "Electrical drawing" "List of rooms" }}<button type="button" aria-pressed="false">{{ . }}</button>{{ end }}</div>
+<p class="hint" aria-live="polite">Any one of these is enough to start.</p>
+<p class="note2">Free slots are shown on the booking page.</p>
+</div></div></section>

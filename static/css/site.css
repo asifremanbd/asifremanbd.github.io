@@ -116,9 +116,6 @@ ul.check{list-style:none;padding-left:4px}ul.check li::before{content:"☐ ";fon
 .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--navy);border-radius:10px;overflow:hidden;background:#fff}
 .book .ask{background:var(--amber);color:var(--navy);padding:40px}.book h2{margin:0 0 10px;font-size:clamp(30px,3.6vw,42px);line-height:1.1}.book .ask p{margin:0 0 24px;max-width:420px}
 .btn.dark{background:var(--navy);color:#fff}.btn.dark:hover{color:#fff}
-.facts{margin:0;display:flex;flex-direction:column;justify-content:center;padding:12px 36px}
-.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}.facts div:first-child{border-top:0}
-.facts dt{color:var(--mut);font-size:15px}.facts dd{margin:0;font-weight:600}.facts small{display:block;font-weight:400;font-size:14px;color:var(--amber-ink)}
 /* footer */
 footer.site{background:var(--navy);color:#aab4c8;margin-top:72px;padding:52px 0 26px;font-size:14.5px;border-top:4px solid var(--amber)}
 footer.site a{color:#d5dbe7;text-decoration:none}footer.site a:hover{color:var(--amber)}footer.site a.btn{color:var(--navy)}
@@ -127,7 +124,7 @@ footer.site a{color:#d5dbe7;text-decoration:none}footer.site a:hover{color:var(-
 .foot nav{display:flex;flex-direction:column;gap:7px;align-items:flex-start}.foot h2{color:#fff;font-size:15px;margin:4px 0 6px}
 .legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #2b3a5a;margin-top:36px;padding-top:18px;font-size:13.5px}
 @media(max-width:900px){.reach,.book{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .about{grid-column:1/-1}
- .counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.counts dd{font-size:13px}.book .ask{padding:28px 22px}.facts{padding:8px 22px}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+ .counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.counts dd{font-size:13px}.book .ask{padding:28px 22px}.plan{padding:22px}}
 @media(max-width:480px){.foot{gap:24px 16px}.foot nav:last-child{grid-column:1/-1}}
 
 /* inner pages */
@@ -148,3 +145,20 @@ main.wrap:not(.home) .card{border-radius:8px;border-top:4px solid var(--navy)}ma
 @media(max-width:800px){.aboutcols{grid-template-columns:minmax(0,1fr);gap:16px}}
 header nav a,.actions .btn{white-space:nowrap}
 @media(max-width:700px){header nav{gap:13px;font-size:13px}}
+
+/* meeting planner */
+.book .len{font-weight:600}
+.plan{padding:28px 32px}.plan h3{margin:18px 0 8px;font-size:15px}.plan .when{margin:0;font-weight:600}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.days button,.ready button{font:600 14px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid #c9d0dc;border-radius:8px;padding:8px 4px;cursor:pointer}
+.days button span{display:block;font-weight:400;font-size:13px}.days button b{font:800 20px Manrope,sans-serif}
+.days button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+#slot{width:100%;accent-color:var(--navy);cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.readout{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;background:var(--navy);color:#fff;border-radius:10px}
+.readout span{display:block;padding:14px 18px}.readout span+span{border-left:1px solid #2b3a5a}
+.readout small,.readout em{display:block;font-style:normal;font-size:13px;color:#aab4c8}.readout b{font:800 26px Manrope,sans-serif;color:var(--amber);font-variant-numeric:tabular-nums}
+.ready{display:flex;flex-wrap:wrap;gap:8px}.ready button{padding:8px 14px;border-radius:99px}
+.ready button[aria-pressed=true]{background:var(--amber);border-color:var(--navy)}.ready button[aria-pressed=true]::before{content:"✓ "}
+.plan .hint{margin:8px 0 0;font-size:14px;color:var(--amber-ink)}.plan .note2{margin:14px 0 0;font-size:13px;color:var(--mut)}
+@media(max-width:480px){.readout b{font-size:21px;white-space:nowrap}.readout span{padding:12px}}

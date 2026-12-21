@@ -19,8 +19,23 @@ if(flow){
     shots.forEach((a,i)=>a.classList.toggle('show',i===n));label.textContent=items[n].querySelector('h3').textContent};
   addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});update();
 }
-const lt=document.getElementById('localtime');
-if(lt){
-  const now=new Date(),at=h=>new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),h));
-  if(now.getTimezoneOffset()!==-360){const f=d=>d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'});lt.textContent=`${f(at(9))} to ${f(at(15))} your time`;lt.hidden=false}
+const picker=document.querySelector('.picker');
+if(picker){
+  picker.hidden=false;
+  const days=picker.querySelector('.days'),slot=picker.querySelector('#slot'),out=picker.querySelectorAll('.readout span');
+  const dhakaNow=new Date(Date.now()+6*36e5),list=[];
+  for(let i=1;list.length<5;i++){const d=new Date(Date.UTC(dhakaNow.getUTCFullYear(),dhakaNow.getUTCMonth(),dhakaNow.getUTCDate()+i));if(d.getUTCDay()<5)list.push(d)}
+  let day=list[0];
+  const part=(d,o,tz)=>d.toLocaleString('en-GB',{...o,timeZone:tz}),time=(d,tz)=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz});
+  const show=()=>{const at=new Date(day.getTime()+(9*60+30*slot.value)*6e4);
+    [['Asia/Dhaka',out[0]],[undefined,out[1]]].forEach(([tz,el])=>{el.querySelector('b').textContent=time(at,tz);el.querySelector('em').textContent=part(at,{weekday:'long',day:'numeric',month:'short'},tz)});
+    slot.setAttribute('aria-valuetext',time(at,'Asia/Dhaka')+' in Dhaka')};
+  list.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===0);
+    b.innerHTML=`<span>${part(d,{weekday:'short'},'UTC')}</span><b>${d.getUTCDate()}</b>`;
+    b.onclick=()=>{day=d;[...days.children].forEach(c=>c.setAttribute('aria-pressed',c===b));show()};days.append(b)});
+  slot.oninput=show;show();
 }
+const ready=[...document.querySelectorAll('.ready button')];
+ready.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+  const n=ready.filter(x=>x.getAttribute('aria-pressed')==='true').length;
+  b.closest('.plan').querySelector('.hint').textContent=n?'Good, that is enough to start the call.':'Any one of these is enough to start.'});

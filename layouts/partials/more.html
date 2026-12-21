@@ -1,1 +1,2 @@
-<div class="more"><h2>Keep reading</h2><p><a class="btn" href="{{ "/posts/" | relURL }}">More articles</a></p></div>
+<aside class="more"><div class="next"><div><h2>Planning a project?</h2><p>Bring a floor plan or a drawing to a 30-minute call.</p></div>{{ with site.Params.booking }}<a class="btn dark" href="{{ . }}">Book a meeting</a>{{ end }}</div>
+<h2>Keep reading</h2><ul>{{ range first 3 (where (where site.RegularPages "Section" "posts").ByDate.Reverse "RelPermalink" "ne" .RelPermalink) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></aside>

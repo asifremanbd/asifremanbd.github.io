@@ -1,0 +1,8 @@
+<div class="pagehead"><div class="wrap{{ if or .IsPage (eq .Section "guides") }} narrow{{ end }}">
+{{ if and (eq .Section "guides") .Parent (ne .RelPermalink "/guides/") }}<p class="crumb"><a href="{{ "/guides/" | relURL }}">Guides</a>{{ if ne .Parent.RelPermalink "/guides/" }} › <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>{{ end }}</p>{{ else if eq .Section "posts" }}{{ if .IsPage }}<p class="crumb"><a href="{{ "/posts/" | relURL }}">Articles</a></p>{{ end }}{{ end }}
+{{ with .Params.label }}<span class="hl">{{ . }}</span>{{ end }}
+<h1>{{ .Title }}</h1>
+{{ if and .IsPage (eq .Section "posts") }}<p class="sub">{{ .Date.Format "2 January 2006" }} · {{ .ReadingTime }} min read · Asif Reman</p>
+{{ else if and .IsPage (eq .Section "guides") }}<p class="sub">Asif Reman · Published {{ .Date.Format "2 January 2006" }} · Last verified {{ .Lastmod.Format "2 January 2006" }} · {{ .ReadingTime }} min read</p>
+{{ else }}{{ with .Params.description }}<p class="sub">{{ . }}</p>{{ end }}{{ end }}
+</div></div>

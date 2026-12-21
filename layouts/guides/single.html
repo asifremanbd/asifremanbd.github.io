@@ -1,8 +1,4 @@
-{{ define "main" }}<article class="guide">
-<p class="meta"><a href="{{ "/guides/" | relURL }}">Guides</a> › <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
-{{ with .Params.label }}<span class="hl">{{ . }}</span>{{ end }}
-<h1>{{ .Title }}</h1>
-<p class="meta">Asif Reman · Published {{ .Date.Format "2 January 2006" }} · Last verified {{ .Lastmod.Format "2 January 2006" }} · {{ .ReadingTime }} min read</p>
+{{ define "main" }}<article class="guide prose">
 {{ with .Params.answer }}<p class="answer">{{ . | markdownify }}</p>{{ end }}
 {{ with .Params.takeaways }}<div class="tk"><strong>Key takeaways</strong><ol>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ol></div>{{ end }}
 {{ .Content }}

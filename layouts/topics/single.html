@@ -1,1 +1,1 @@
-{{ define "main" }}<span class="hl">Topic</span><h1>{{ .Title }}</h1><p>{{ .Params.description }}</p><div class="grid">{{ range sort (partial "topic-pages.html" .File.ContentBaseName) "Date" "desc" }}{{ partial "card.html" . }}{{ end }}</div>{{ end }}
+{{ define "main" }}<div class="grid three listing">{{ range sort (partial "topic-pages.html" .File.ContentBaseName) "Date" "desc" }}{{ partial "card.html" . }}{{ end }}</div>{{ end }}

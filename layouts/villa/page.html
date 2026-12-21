@@ -1,8 +1,8 @@
 {{ define "hero" }}<div id="track"><div class="stage" id="stage">
 <video id="v" muted playsinline preload="auto" poster="{{ "/villa/morning.webp" | relURL }}" aria-label="{{ .Params.description }}"></video>
-<div class="intro wrap" id="intro"><span class="hl">Asif Reman</span><h1>{{ .Title }}</h1></div><div class="load" id="load">Loading…</div>
+<div class="intro wrap" id="intro"><span class="hl">An example, not a client project</span><h1>{{ .Title }}</h1></div><div class="load" id="load">Loading…</div>
 <div class="caption" aria-live="polite"><h2 id="t">Good morning</h2><p id="s">One villa. Every system connected.</p><a id="l" href="{{ "/topics/knx-automation/" | relURL }}">Read more →</a></div>
 <div class="actions"><a class="btn ghost" href="#after">Skip ↓</a></div><div class="bar" id="bar"></div>
 </div></div>{{ end }}
-{{ define "main" }}<h2 id="after">What can be designed for your building</h2><p>KNX and DALI, security and ELV, Wi-Fi, drawings, programming and IoT dashboards.</p><p><a class="btn" href="{{ "/" | relURL }}#services">See services</a></p>{{ end }}
+{{ define "main" }}<h2 id="after">What can be designed for your building</h2><p>The villa above is an illustration of how the systems can work together.</p><p>KNX and DALI, security and ELV, Wi-Fi, drawings, programming and IoT dashboards.</p><p><a class="btn" href="{{ "/" | relURL }}#services">See services</a></p>{{ end }}
 {{ define "scripts" }}<script src="{{ "/js/villa.js" | relURL }}" data-base="{{ "/" | relURL }}"></script>{{ end }}

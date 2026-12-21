@@ -2,7 +2,7 @@
 {{ range $i, $s := slice "morning" "noon" "storm" "sunset" "night" }}<img class="shot" src="{{ printf "/villa/%s.webp" $s | relURL }}" srcset="{{ printf "/villa/%s-sm.webp" $s | relURL }} 768w, {{ printf "/villa/%s.webp" $s | relURL }} 1344w" sizes="100vw" alt="{{ if eq $i 0 }}A smart villa with solar roof, pool and automated shading{{ end }}">{{ end }}
 <div class="intro wrap"><span class="hl">Asif Reman · Smart home &amp; building systems</span><h1>{{ site.Params.description }}</h1></div>
 <div class="caption"><h2 id="t">One villa. Every system connected.</h2><p id="s">Scroll to run through a day.</p></div>
-<div class="actions"><a class="btn" href="#services">See services</a><a class="btn ghost" href="{{ "/villa/" | relURL }}">Full experience</a></div><div class="bar"></div>
+<div class="actions"><a class="btn" href="#services">See services</a><a class="btn ghost" href="{{ "/villa/" | relURL }}">Example project</a></div><div class="bar"></div>
 </div></section>{{ end }}
 {{ define "main" }}{{ $d := site.Data.home }}
 <section id="services" class="block"><span class="hl">Services</span><h2>One designer for every system in the building</h2>
@@ -35,14 +35,7 @@
 <div class="tabs" data-tabs><div class="tablist chips">{{ range $i,$e := $j.audience }}<button type="button" aria-pressed="{{ eq $i 0 }}">{{ .title }}</button>{{ end }}</div>
 {{ range $i,$e := $j.audience }}<div class="panel card{{ if eq $i 0 }} show{{ end }}"><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}</div></section>
 
-<section class="block" id="book"><div class="book">
-<div class="ask"><h2>Discuss your project</h2><p>Bring a floor plan or a drawing. We look at it together and agree what the building should do.</p>
-{{ with site.Params.booking }}<a class="btn dark" href="{{ . }}">Book a meeting</a>{{ end }}</div>
-<dl class="facts">
-<div><dt>Length</dt><dd>30 minutes on Google Meet</dd></div>
-<div><dt>When</dt><dd>Sunday to Thursday, 3 to 9 pm in Dhaka (GMT+6)<small id="localtime" hidden></small></dd></div>
-<div><dt>Have ready</dt><dd>A floor plan, electrical drawing or a list of rooms</dd></div>
-</dl></div></section>
+{{ partial "book.html" . }}
 
 <section class="block" id="articles"><span class="hl">Blog</span><h2>Latest articles</h2><div class="grid three">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></section>
 {{ end }}

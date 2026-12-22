@@ -113,7 +113,7 @@ ul.check{list-style:none;padding-left:4px}ul.check li::before{content:"☐ ";fon
  .sheet p strong{color:var(--navy);font:800 17px Manrope,sans-serif;white-space:nowrap}
 }
 /* booking */
-.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--navy);border-radius:10px;overflow:hidden;background:#fff}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 36px rgba(11,20,38,.12)}
 .book .ask{background:var(--amber);color:var(--navy);padding:40px}.book h2{margin:0 0 10px;font-size:clamp(30px,3.6vw,42px);line-height:1.1}.book .ask p{margin:0 0 24px;max-width:420px}
 .btn.dark{background:var(--navy);color:#fff}.btn.dark:hover{color:#fff}
 /* footer */
@@ -146,19 +146,23 @@ main.wrap:not(.home) .card{border-radius:8px;border-top:4px solid var(--navy)}ma
 header nav a,.actions .btn{white-space:nowrap}
 @media(max-width:700px){header nav{gap:13px;font-size:13px}}
 
-/* meeting planner */
-.book .len{font-weight:600}
-.plan{padding:28px 32px}.plan h3{margin:18px 0 8px;font-size:15px}.plan .when{margin:0;font-weight:600}
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.days button,.ready button{font:600 14px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid #c9d0dc;border-radius:8px;padding:8px 4px;cursor:pointer}
-.days button span{display:block;font-weight:400;font-size:13px}.days button b{font:800 20px Manrope,sans-serif}
-.days button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-#slot{width:100%;accent-color:var(--navy);cursor:pointer}
-.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
-.readout{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;background:var(--navy);color:#fff;border-radius:10px}
-.readout span{display:block;padding:14px 18px}.readout span+span{border-left:1px solid #2b3a5a}
-.readout small,.readout em{display:block;font-style:normal;font-size:13px;color:#aab4c8}.readout b{font:800 26px Manrope,sans-serif;color:var(--amber);font-variant-numeric:tabular-nums}
-.ready{display:flex;flex-wrap:wrap;gap:8px}.ready button{padding:8px 14px;border-radius:99px}
-.ready button[aria-pressed=true]{background:var(--amber);border-color:var(--navy)}.ready button[aria-pressed=true]::before{content:"✓ "}
-.plan .hint{margin:8px 0 0;font-size:14px;color:var(--amber-ink)}.plan .note2{margin:14px 0 0;font-size:13px;color:var(--mut)}
-@media(max-width:480px){.readout b{font-size:21px;white-space:nowrap}.readout span{padding:12px}}
+/* meeting request */
+.book .len{font-weight:600;margin-bottom:6px}.book .when{margin:0;color:#5b4210}
+.plan{padding:28px 32px;display:flex;flex-direction:column;gap:12px}.plan h3{margin:0 0 2px;font-size:20px}
+.plan label{display:block;font-size:13.5px;font-weight:600}.plan label span{font-weight:400;color:var(--mut)}
+.plan input:not([type=hidden]),.plan textarea{display:block;width:100%;margin-top:4px;font:400 15px Inter,sans-serif;color:var(--ink);background:#f7f8fa;border:1px solid #d5dbe5;border-radius:10px;padding:10px 12px}
+.plan textarea{resize:vertical}.plan input:focus,.plan textarea:focus{outline:2px solid var(--amber);outline-offset:1px;background:#fff}
+.plan .trap{position:absolute;left:-9999px}.plan .btn{align-self:flex-start;border:0;cursor:pointer;font:700 15px Inter,sans-serif}
+.plan .hint{margin:0;font-size:14px;color:var(--mut)}.plan.sent .hint{color:var(--amber-ink);font-weight:600}
+/* hero scroll dial */
+.dial{position:absolute;z-index:3;right:28px;top:50%;translate:0 -50%;width:112px;text-align:center;color:var(--navy);pointer-events:none}
+.stage.dark .dial{color:#fff}.dial svg{display:block;width:112px;height:112px;overflow:visible}
+.dial .trk{fill:rgba(255,255,255,.55);stroke:currentColor;stroke-opacity:.25;stroke-width:2}.stage.dark .dial .trk{fill:rgba(11,20,38,.6)}
+.dial .arc{fill:none;stroke:var(--amber);stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50px 50px}
+.dial .ticks line{stroke:currentColor;stroke-opacity:.5;stroke-width:2;stroke-linecap:round}.dial .ticks .big{stroke-opacity:1;stroke-width:3}.dial .hh,.dial .mh{stroke:currentColor;stroke-linecap:round}.dial .hh{stroke-width:4.5}.dial .mh{stroke-width:2.5}.dial .hub{fill:var(--amber);stroke:var(--navy);stroke-width:1.5}.dial .lab{margin:8px auto 0;width:max-content;background:rgba(11,20,38,.88);color:#fff;border-radius:10px;padding:5px 12px}.dial .lab small{color:var(--amber);opacity:1}.dial strong{display:block;font:800 17px Manrope,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.dial small{display:block;font:600 12.5px Inter,sans-serif;opacity:.85}
+.dial i{display:block;width:16px;height:26px;margin:8px auto 0;border:2px solid currentColor;border-radius:9px;opacity:.7;position:relative}
+.dial i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.4s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(8px)}}
+.dial.moved i{display:none}@media(prefers-reduced-motion:reduce){.dial i::after{animation:none}}
+@media(max-width:700px){.dial{right:10px;top:34%;width:64px}.dial svg{width:64px;height:64px}.dial .lab,.dial i{display:none}}
+@media(max-width:900px){.plan{padding:22px}}

@@ -5,7 +5,7 @@
 <main class="wrap{{ if .IsHome }} home{{ end }}{{ if or .IsPage (and (eq .Section "guides") (not .IsHome)) }} narrow{{ end }}">{{ block "main" . }}{{ end }}</main>
 <footer class="site"><div class="wrap">
 <div class="foot">
-<div class="about"><strong>Asif Reman</strong><p>{{ site.Params.description }}</p>{{ with site.Params.booking }}<a class="btn" href="{{ . }}">Book a meeting</a>{{ end }}</div>
+<div class="about"><strong>Asif Reman</strong><p>{{ site.Params.description }}</p><a class="btn" href="{{ "/#book" | relURL }}">Book a meeting</a></div>
 <nav aria-label="Services"><h2>Services</h2>{{ range site.Data.home.services }}<a href="{{ "/" | relURL }}#services">{{ .title }}</a>{{ end }}</nav>
 <nav aria-label="Explore"><h2>Explore</h2><a href="{{ "/guides/" | relURL }}">Guides</a><a href="{{ "/posts/" | relURL }}">Articles</a><a href="{{ "/villa/" | relURL }}">Example project</a><a href="{{ "/about/" | relURL }}">About</a><a href="{{ "/index.xml" | relURL }}">RSS feed</a></nav>
 <nav aria-label="Contact"><h2>Contact</h2>{{ with site.Params.whatsapp }}<a href="https://wa.me/{{ . }}">WhatsApp</a>{{ end }}{{ with site.Params.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}{{ with site.Params.email }}<a href="mailto:{{ . }}">Email</a>{{ end }}<a href="https://www.fiverr.com/asifremanbd?public_mode=true">Fiverr</a><a href="https://www.youtube.com/@asifremanbd">YouTube</a><a href="https://www.instagram.com/asifreman">Instagram</a><a href="https://www.pinterest.com/asifreman">Pinterest</a></nav>

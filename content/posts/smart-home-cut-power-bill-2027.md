@@ -4,11 +4,11 @@ date: 2026-12-23T13:00:00+06:00
 slug: "smart-home-cut-power-bill-2027"
 label: "Home energy"
 description: "13 smart home moves that can lower your electricity bill in 2027, 3 mistakes to avoid, and the battery math to run first."
-image: "/social/2026-12-23-smart-home-cut-power-bill/hero.jpg"
+image: "/social/2026-12-23-smart-home-cut-power-bill/hero-text.jpg"
 tags: ["smart home", "energy", "home automation", "KNX", "homeowners"]
 ---
 
-![Living room at sunset with half-lowered shades, a wall tablet showing an energy curve, and an electric car charging outside](/social/2026-12-23-smart-home-cut-power-bill/hero.jpg)
+![Living room at sunset with half-lowered shades, a wall tablet showing an energy curve, and an electric car charging outside](/social/2026-12-23-smart-home-cut-power-bill/hero-text.jpg)
 
 ## The one rule
 

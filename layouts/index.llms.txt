@@ -3,6 +3,8 @@
 > {{ site.Params.description }} Remote KNX and smart-home electrical design consultant serving the UK, EU, GCC and US. Practical, standards-referenced guides on residential electrical design, protection and solar for KNX smart homes.
 
 ## Guides
+Full text of every guide in one file (for AI assistants): {{ "/llms-full.txt" | absURL }}
+
 {{ range (where site.RegularPages "Section" "guides").ByDate.Reverse }}- [{{ .Title }}]({{ .Permalink }}): {{ .Params.description }}
 {{ end }}
 ## Articles

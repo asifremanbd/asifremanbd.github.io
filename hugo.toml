@@ -9,7 +9,12 @@ linkedin = "https://www.linkedin.com/in/asifreman/"
 whatsapp = "8801719296953"
 booking = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3oHzbI9V3VivntSEI3kn0j3RcodWDASKThnKfFpGBjL0aRDAOkQ7JuAXUewPzP6DNu_OsLWjD7"
 [outputs]
-home = ["HTML", "RSS", "llms"]
+home = ["HTML", "RSS", "llms", "llmsfull"]
+[outputFormats.llmsfull]
+mediaType = "text/plain"
+baseName = "llms-full"
+isPlainText = true
+notAlternative = true
 [outputFormats.llms]
 mediaType = "text/plain"
 baseName = "llms"

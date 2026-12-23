@@ -1,0 +1,326 @@
+[
+ {
+  "time": "06:00",
+  "name": "Good morning",
+  "short": "Sunrise",
+  "trigger": "sunrise",
+  "actions": [
+   "Bedroom blinds open gradually",
+   "Soft warm wake-up light",
+   "Night alarm mode off",
+   "Garden irrigation runs"
+  ],
+  "dark": false,
+  "alert": false,
+  "calls": [
+   {
+    "t": "Blinds opening",
+    "x": 455,
+    "y": 345,
+    "lx": 330,
+    "ly": 215
+   },
+   {
+    "t": "Wake-up light",
+    "x": 910,
+    "y": 365,
+    "lx": 1085,
+    "ly": 330
+   },
+   {
+    "t": "Irrigation on",
+    "x": 1045,
+    "y": 492,
+    "lx": 1175,
+    "ly": 545
+   }
+  ]
+ },
+ {
+  "time": "08:30",
+  "name": "Leaving home",
+  "short": "Away",
+  "trigger": "one \"Away\" command",
+  "actions": [
+   "All lights off",
+   "Driveway gate closes",
+   "Doors locked, alarm armed",
+   "Climate set to eco"
+  ],
+  "dark": false,
+  "alert": false,
+  "calls": [
+   {
+    "t": "Lights off",
+    "x": 720,
+    "y": 470,
+    "lx": 720,
+    "ly": 215
+   },
+   {
+    "t": "Gate closing",
+    "x": 190,
+    "y": 520,
+    "lx": 190,
+    "ly": 400
+   },
+   {
+    "t": "Car has left",
+    "x": 340,
+    "y": 625,
+    "lx": 560,
+    "ly": 630
+   }
+  ]
+ },
+ {
+  "time": "12:30",
+  "name": "Strong midday sun",
+  "short": "Midday",
+  "trigger": "sun position and brightness",
+  "actions": [
+   "Exterior blinds shade the glass",
+   "Cooling load kept down",
+   "EV charges from solar",
+   "Pool pump runs on solar"
+  ],
+  "dark": false,
+  "alert": false,
+  "calls": [
+   {
+    "t": "Solar production",
+    "x": 890,
+    "y": 270,
+    "lx": 1140,
+    "ly": 215
+   },
+   {
+    "t": "Blinds lowered",
+    "x": 455,
+    "y": 350,
+    "lx": 330,
+    "ly": 215
+   },
+   {
+    "t": "EV charging",
+    "x": 395,
+    "y": 518,
+    "lx": 215,
+    "ly": 400
+   },
+   {
+    "t": "Pump on solar",
+    "x": 880,
+    "y": 550,
+    "lx": 1110,
+    "ly": 610
+   }
+  ]
+ },
+ {
+  "time": "15:30",
+  "name": "Storm and rain",
+  "short": "Storm",
+  "trigger": "wind and rain sensors",
+  "actions": [
+   "Blinds retract for wind safety",
+   "Windows and pergola close",
+   "Pool cover closes",
+   "Irrigation paused, path lights on"
+  ],
+  "dark": false,
+  "alert": false,
+  "calls": [
+   {
+    "t": "Blinds retracted",
+    "x": 455,
+    "y": 335,
+    "lx": 290,
+    "ly": 215
+   },
+   {
+    "t": "Pergola closed",
+    "x": 790,
+    "y": 322,
+    "lx": 800,
+    "ly": 215
+   },
+   {
+    "t": "Pool cover closed",
+    "x": 880,
+    "y": 555,
+    "lx": 1140,
+    "ly": 610
+   },
+   {
+    "t": "Path lights on",
+    "x": 575,
+    "y": 600,
+    "lx": 690,
+    "ly": 630
+   }
+  ]
+ },
+ {
+  "time": "17:30",
+  "name": "Arriving home",
+  "short": "Arrival",
+  "trigger": "resident approaching",
+  "actions": [
+   "Driveway gate opens",
+   "Garage door opens",
+   "Welcome light inside",
+   "Climate back to comfort"
+  ],
+  "dark": false,
+  "alert": false,
+  "calls": [
+   {
+    "t": "Gate opens",
+    "x": 195,
+    "y": 535,
+    "lx": 165,
+    "ly": 420
+   },
+   {
+    "t": "Garage opening",
+    "x": 365,
+    "y": 465,
+    "lx": 365,
+    "ly": 215
+   },
+   {
+    "t": "Welcome light",
+    "x": 710,
+    "y": 455,
+    "lx": 750,
+    "ly": 215
+   },
+   {
+    "t": "Car arriving",
+    "x": 255,
+    "y": 520,
+    "lx": 430,
+    "ly": 630
+   }
+  ]
+ },
+ {
+  "time": "18:30",
+  "name": "Sunset scene",
+  "short": "Sunset",
+  "trigger": "astronomical timer",
+  "actions": [
+   "Blinds close for privacy",
+   "Living room evening scene",
+   "Garden and facade lights on",
+   "Pool light on"
+  ],
+  "dark": false,
+  "alert": false,
+  "calls": [
+   {
+    "t": "Blinds closed",
+    "x": 455,
+    "y": 350,
+    "lx": 330,
+    "ly": 215
+   },
+   {
+    "t": "Evening scene",
+    "x": 740,
+    "y": 475,
+    "lx": 760,
+    "ly": 215
+   },
+   {
+    "t": "Garden lights",
+    "x": 575,
+    "y": 600,
+    "lx": 420,
+    "ly": 630
+   },
+   {
+    "t": "Pool light",
+    "x": 860,
+    "y": 560,
+    "lx": 1100,
+    "ly": 610
+   }
+  ]
+ },
+ {
+  "time": "22:30",
+  "name": "Good night",
+  "short": "Night",
+  "trigger": "one \"Good night\" button",
+  "actions": [
+   "Lights off except security",
+   "Doors locked, perimeter armed",
+   "Pool cover closed",
+   "Bedroom in sleep mode"
+  ],
+  "dark": true,
+  "alert": false,
+  "calls": [
+   {
+    "t": "Bedroom only",
+    "x": 455,
+    "y": 355,
+    "lx": 330,
+    "ly": 215
+   },
+   {
+    "t": "Security light",
+    "x": 503,
+    "y": 437,
+    "lx": 620,
+    "ly": 630
+   },
+   {
+    "t": "Pool covered",
+    "x": 880,
+    "y": 555,
+    "lx": 1130,
+    "ly": 610
+   }
+  ]
+ },
+ {
+  "time": "02:00",
+  "name": "Motion at the gate",
+  "short": "Security",
+  "trigger": "motion detected outside",
+  "actions": [
+   "Floodlights switch on",
+   "Cameras start recording",
+   "Alert sent to your phone",
+   "Indoor alarm stays ready"
+  ],
+  "dark": true,
+  "alert": true,
+  "calls": [
+   {
+    "t": "Unknown person",
+    "x": 383,
+    "y": 575,
+    "lx": 590,
+    "ly": 630
+   },
+   {
+    "t": "Floodlight on",
+    "x": 450,
+    "y": 423,
+    "lx": 440,
+    "ly": 215
+   },
+   {
+    "t": "Camera recording",
+    "x": 776,
+    "y": 436,
+    "lx": 880,
+    "ly": 215
+   }
+  ]
+ }
+]

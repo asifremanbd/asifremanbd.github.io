@@ -1,9 +1,15 @@
-{{ define "hero" }}<section class="story" id="story"><div class="stage">
-{{ range $i, $s := slice "morning" "noon" "storm" "sunset" "night" }}<img class="shot" src="{{ printf "/villa/%s.webp" $s | relURL }}" srcset="{{ printf "/villa/%s-sm.webp" $s | relURL }} 768w, {{ printf "/villa/%s.webp" $s | relURL }} 1344w" sizes="100vw" alt="{{ if eq $i 0 }}A smart villa with solar roof, pool and automated shading{{ end }}">{{ end }}
-<div class="intro wrap"><span class="hl">Asif Reman · Smart home &amp; building systems</span><h1>{{ site.Params.description }}</h1></div>
-<div class="caption"><h2 id="t">One villa. Every system connected.</h2><p id="s">Scroll to run through a day.</p></div>
-<div class="actions"><a class="btn" href="#services">See services</a><a class="btn ghost" href="{{ "/villa/" | relURL }}">Example project</a></div><div class="dial" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><g class="ticks">{{ range $k := seq 0 11 }}<line class="{{ if eq (mod $k 3) 0 }}big{{ end }}" x1="50" y1="{{ if eq (mod $k 3) 0 }}10{{ else }}12{{ end }}" x2="50" y2="17" transform="rotate({{ mul $k 30 }} 50 50)"/>{{ end }}</g><line class="mh" x1="50" y1="50" x2="50" y2="16"/><line class="hh" x1="50" y1="50" x2="50" y2="28"/><circle class="hub" cx="50" cy="50" r="3.5"/></svg><div class="lab"><strong class="clock">7:00 AM</strong><small>Morning</small></div><i></i></div><div class="bar"></div>
-</div></section>{{ end }}
+{{ define "hero" }}{{ $day := site.Data.day }}{{ $f := index $day 0 }}<section class="day" id="day" aria-label="One day in a smart home, illustration">
+<div class="day-stage">
+<div class="day-frame">{{ range $i,$d := $day }}{{ $n := add $i 1 }}<img class="day-shot{{ if eq $i 0 }} show{{ end }}" {{ if eq $i 0 }}src="{{ printf "/day/%d.webp" $n | relURL }}" srcset="{{ printf "/day/%d-sm.webp" $n | relURL }} 900w, {{ printf "/day/%d.webp" $n | relURL }} 1344w"{{ else }}data-src="{{ printf "/day/%d.webp" $n | relURL }}" data-srcset="{{ printf "/day/%d-sm.webp" $n | relURL }} 900w, {{ printf "/day/%d.webp" $n | relURL }} 1344w"{{ end }} sizes="100vw" width="1344" height="756" alt="{{ $d.name }} at {{ $d.time }}: {{ delimit $d.actions ", " }}">{{ end }}</div>
+<svg class="day-lines" aria-hidden="true"></svg><div class="day-tags" aria-hidden="true"></div>
+<div class="day-card"><h1>{{ site.Params.description }}</h1><p class="day-time">{{ $f.time }}</p><h2>{{ $f.name }}</h2><p class="day-trig">Trigger: <span>{{ $f.trigger }}</span></p></div>
+<ul class="day-acts" aria-live="polite">{{ range $f.actions }}<li>{{ . }}</li>{{ end }}</ul>
+<a class="day-hint" href="#day-2"><i></i><span>Scroll</span></a>
+<nav class="day-line" aria-label="Scenes">{{ range $i,$d := $day }}<a href="#day-{{ add $i 1 }}"{{ if eq $i 0 }} aria-current="true"{{ end }}><b></b><strong>{{ $d.time }}</strong><span>{{ $d.short }}</span></a>{{ end }}</nav>
+</div>
+<div class="day-steps">{{ range $i,$d := $day }}<div id="day-{{ add $i 1 }}"></div>{{ end }}</div>
+<script type="application/json" id="day-data">{{ $day | jsonify | safeJS }}</script>
+</section>{{ end }}
 {{ define "main" }}{{ $d := site.Data.home }}
 <section id="services" class="block"><span class="hl">Services</span><h2>One designer for every system in the building</h2>
 <p class="lead">From the first drawing to the last programmed scene: design, documentation and programming that stay simple to run and maintain.</p>
@@ -39,14 +45,4 @@
 
 <section class="block" id="articles"><span class="hl">Blog</span><h2>Latest articles</h2><div class="grid three">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></section>
 {{ end }}
-{{ define "scripts" }}<script>
-(()=>{const st=document.getElementById('story');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;st.classList.add('on');
-const stage=st.firstElementChild,im=[...st.querySelectorAll('.shot')],bg=['#c8d4de','#e9eef2','#9da4ab','#b9a7a6','#0a1322'],
-S=[['One villa. Every system connected.','Scroll to run through a day.'],['The home follows the sun','Solar, batteries and shading work together.'],['Storm detected','Blinds retract, the pool stays covered, lights come on.'],['Arriving home','Access, cameras and welcome lighting.'],['Good night','Everything that should be off is off.']];
-let last=-1,q=false;const dl=st.querySelector('.dial'),arc=dl.querySelector('.arc'),hh=dl.querySelector('.hh'),mh=dl.querySelector('.mh'),ck=dl.querySelector('.clock'),nm=dl.querySelector('small'),N=['Morning','Noon','Storm','Sunset','Night'];const $=i=>document.getElementById(i);
-function draw(){q=false;const r=st.getBoundingClientRect(),p=Math.min(1,Math.max(0,(62-r.top)/Math.max(1,r.height-stage.offsetHeight))),x=p*(im.length-1),n=Math.round(x);
-im.forEach((e,i)=>e.style.opacity=i<=Math.floor(x)?1:i===Math.ceil(x)?x-Math.floor(x):0);
-st.querySelector('.bar').style.width=p*100+'%';dl.classList.toggle('moved',p>0.01);arc.style.strokeDashoffset=1-p;{const T=[7,12,15.5,18.5,22.5],xx=p*4,k=Math.min(3,Math.floor(xx)),t=T[k]+(T[k+1]-T[k])*(xx-k),h=Math.floor(t)%24,m=Math.floor((t%1)*60);hh.setAttribute('transform','rotate('+((t%12)*30)+' 50 50)');mh.setAttribute('transform','rotate('+((t%1)*360)+' 50 50)');ck.textContent=((h%12)||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')}
-if(n!==last){last=n;stage.style.background=bg[n];stage.classList.toggle('dark',n===4);$('t').textContent=S[n][0];$('s').textContent=S[n][1];nm.textContent=N[n]}}
-const on=()=>{if(!q){q=true;requestAnimationFrame(draw)}};addEventListener('scroll',on,{passive:true});addEventListener('resize',on);draw()})();
-</script><script src="{{ "js/home.js" | relURL }}" defer></script>{{ end }}
+{{ define "scripts" }}<script src="{{ "js/day.js" | relURL }}?v={{ md5 (readFile "static/js/day.js") }}" defer></script><script src="{{ "js/home.js" | relURL }}" defer></script>{{ end }}

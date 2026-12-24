@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>{{ partial "head.html" . }}</head><body>
 <header class="site"><div class="wrap">
-<a class="brand" href="{{ "/" | relURL }}"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#f4b740"/><path d="M11 50 32 13l21 37" fill="none" stroke="#0b1426" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="41" r="6" fill="#0b1426"/></svg><span><b>Asif Reman</b><small>Smart building integration</small></span></a>
+<a class="brand" href="{{ "/" | relURL }}"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#f4b740"/><path d="M11 32 32 10l21 22" fill="none" stroke="#0b1426" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="39" width="40" height="19" rx="9.5" fill="#0b1426"/><circle class="knob" cx="21.5" cy="48.5" r="6.5" fill="#fff"/></svg><span><b>Asif Reman</b><small>Smart building integration</small></span></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
 <nav id="menu" aria-label="Main">
 <a href="{{ "/" | relURL }}#services">Services</a>
@@ -16,7 +16,7 @@
 <div class="talk"><div><h2>Have a floor plan? Let us look at it together.</h2><p class="clock" hidden><i></i><span></span></p></div>
 <div class="go"><a class="btn" href="{{ "/#book" | relURL }}">Book a meeting</a>{{ with site.Params.whatsapp }}<a class="btn ghost" href="https://wa.me/{{ . }}">WhatsApp</a>{{ end }}</div></div>
 <div class="foot">
-<div class="about"><a class="brand" href="{{ "/" | relURL }}"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#f4b740"/><path d="M11 50 32 13l21 37" fill="none" stroke="#0b1426" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="41" r="6" fill="#0b1426"/></svg><span><b>Asif Reman</b></span></a><p>{{ site.Params.description }}</p>
+<div class="about"><a class="brand" href="{{ "/" | relURL }}"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#f4b740"/><path d="M11 32 32 10l21 22" fill="none" stroke="#0b1426" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="39" width="40" height="19" rx="9.5" fill="#0b1426"/><circle class="knob" cx="21.5" cy="48.5" r="6.5" fill="#fff"/></svg><span><b>Asif Reman</b></span></a><p>{{ site.Params.description }}</p>
 <div class="social">{{ with site.Params.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}<a href="https://www.fiverr.com/asifremanbd?public_mode=true">Fiverr</a><a href="https://www.youtube.com/@asifremanbd">YouTube</a><a href="https://www.instagram.com/asifreman">Instagram</a><a href="https://www.pinterest.com/asifreman">Pinterest</a></div></div>
 <nav aria-label="Tutorials and guides"><h2>Guides and tutorials</h2>{{ range (site.GetPage "/guides").Sections.ByWeight }}<a href="{{ .RelPermalink }}">{{ .Title }} <em>{{ len .RegularPagesRecursive }}</em></a>{{ end }}<a href="{{ "/guides/" | relURL }}">All guides</a></nav>
 <nav aria-label="Topics"><h2>Article topics</h2>{{ range (where site.RegularPages "Section" "topics").ByWeight }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}<a href="{{ "/posts/" | relURL }}">All articles</a></nav>

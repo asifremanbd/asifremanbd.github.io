@@ -4,7 +4,7 @@ const D=JSON.parse(document.getElementById('day-data').textContent),q=s=>day.que
 stage=q('.day-stage'),frame=q('.day-frame'),shots=[...day.querySelectorAll('.day-shot')],steps=[...day.querySelectorAll('.day-steps div')],
 links=[...day.querySelectorAll('.day-line a')],lines=q('.day-lines'),tags=q('.day-tags'),hint=q('.day-hint'),
 header=document.querySelector('header.site'),IW=1344,IH=756;
-let leaving=false,cur=-1,box={x:0,y:0,k:1},wait=false;
+let jumping=false,leaving=false,cur=-1,box={x:0,y:0,k:1},wait=false;
 const load=i=>{const e=shots[i];if(e&&e.dataset.src){e.sizes='100vw';e.srcset=e.dataset.srcset;e.src=e.dataset.src;delete e.dataset.src}};
 function layout(){
  document.documentElement.style.setProperty('--hh',header.offsetHeight+'px');
@@ -52,7 +52,7 @@ function draw(){
  show(Math.min(D.length-1,Math.max(0,Math.round(p))));
  // one scene per scroll inside the story; normal scrolling from the details onwards
  if(p<D.length-1-.01)leaving=false;
- document.documentElement.classList.toggle('day-snap',!leaving&&p<D.length-1+.02);
+ document.documentElement.classList.toggle('day-snap',!jumping&&!leaving&&p<D.length-1+.02);
 }
 const on=()=>{if(!wait){wait=true;requestAnimationFrame(draw)}};
 addEventListener('scroll',on,{passive:true});
@@ -73,6 +73,21 @@ addEventListener('wheel',e=>{
  scrollTo({top:scrollY+(n-p)*h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 },{passive:false});
 addEventListener('resize',()=>{layout();on()});
+// links to a section below the story (Book a meeting, Services) go straight there; snapping would pull them back
+const target=h=>h&&!h.startsWith('#day')&&document.getElementById(h.slice(1));
+function jump(el){
+ jumping=true;document.documentElement.classList.remove('day-snap');
+ el.scrollIntoView({behavior:'instant',block:'start'});
+ setTimeout(()=>{el.scrollIntoView({behavior:'instant',block:'start'});jumping=false;on()},400);
+}
+addEventListener('click',e=>{
+ const a=e.target.closest('a[href*="#"]');
+ if(!a||a.pathname!==location.pathname||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+ const el=target(a.hash);if(!el)return;
+ e.preventDefault();history.pushState(null,'',a.hash);jump(el);
+});
+const first=target(location.hash);
+if(first){jumping=true;if(document.readyState==='complete')jump(first);else addEventListener('load',()=>jump(first))}
 layout();draw();
 addEventListener('load',()=>setTimeout(()=>shots.forEach((_,i)=>load(i)),600));
 })();

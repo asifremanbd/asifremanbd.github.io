@@ -9,7 +9,7 @@
 <a href="{{ "/villa/" | relURL }}"{{ if eq .Section "villa" }} aria-current="page"{{ end }}>Example project</a>
 <a href="{{ "/about/" | relURL }}"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a>
 <a class="btn" href="{{ "/#book" | relURL }}">Book a meeting</a>
-<i class="pill" aria-hidden="true"></i></nav></div><i class="read" aria-hidden="true"></i></header>
+<i class="pill" aria-hidden="true"></i></nav></div>{{ if .IsHome }}{{ with index (where site.RegularPages "Section" "posts").ByDate.Reverse 0 }}<a class="latest" href="{{ .RelPermalink }}"><span class="wrap"><b>Latest article</b><span class="t">{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time><em>Read →</em></span></a>{{ end }}{{ end }}<i class="read" aria-hidden="true"></i></header>
 {{ block "hero" . }}{{ partial "pagehead.html" . }}{{ end }}
 <main class="wrap{{ if .IsHome }} home{{ end }}{{ if or .IsPage (and (eq .Section "guides") (not .IsHome)) }} narrow{{ end }}">{{ block "main" . }}{{ end }}</main>
 <footer class="site"><div class="wrap">

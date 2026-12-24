@@ -1,16 +1,29 @@
 <!doctype html><html lang="en"><head>{{ partial "head.html" . }}</head><body>
-<header class="site"><div class="wrap"><a class="brand" href="{{ "/" | relURL }}">Asif Reman</a>
-<nav><a href="{{ "/" | relURL }}#services">Services</a><a href="{{ "/guides/" | relURL }}">Guides</a><a href="{{ "/posts/" | relURL }}">Articles</a><a href="{{ "/villa/" | relURL }}">Example project</a><a href="{{ "/about/" | relURL }}">About</a></nav></div></header>
+<header class="site"><div class="wrap">
+<a class="brand" href="{{ "/" | relURL }}"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#f4b740"/><path d="M11 50 32 13l21 37" fill="none" stroke="#0b1426" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="41" r="6" fill="#0b1426"/></svg><span><b>Asif Reman</b><small>Smart building integration</small></span></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+<nav id="menu" aria-label="Main">
+<a href="{{ "/" | relURL }}#services">Services</a>
+<div class="has-sub"><a href="{{ "/guides/" | relURL }}"{{ if eq .Section "guides" }} aria-current="page"{{ end }}>Guides</a><div class="sub">{{ range (site.GetPage "/guides").Sections.ByWeight }}<a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong><span>{{ .Params.description }}</span></a>{{ end }}</div></div>
+<div class="has-sub"><a href="{{ "/posts/" | relURL }}"{{ if or (eq .Section "posts") (eq .Section "topics") }} aria-current="page"{{ end }}>Articles</a><div class="sub">{{ range (where site.RegularPages "Section" "topics").ByWeight }}<a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong><span>{{ .Params.description }}</span></a>{{ end }}</div></div>
+<a href="{{ "/villa/" | relURL }}"{{ if eq .Section "villa" }} aria-current="page"{{ end }}>Example project</a>
+<a href="{{ "/about/" | relURL }}"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>About</a>
+<a class="btn" href="{{ "/#book" | relURL }}">Book a meeting</a>
+<i class="pill" aria-hidden="true"></i></nav></div><i class="read" aria-hidden="true"></i></header>
 {{ block "hero" . }}{{ partial "pagehead.html" . }}{{ end }}
 <main class="wrap{{ if .IsHome }} home{{ end }}{{ if or .IsPage (and (eq .Section "guides") (not .IsHome)) }} narrow{{ end }}">{{ block "main" . }}{{ end }}</main>
 <footer class="site"><div class="wrap">
+<div class="talk"><div><h2>Have a floor plan? Let us look at it together.</h2><p class="clock" hidden><i></i><span></span></p></div>
+<div class="go"><a class="btn" href="{{ "/#book" | relURL }}">Book a meeting</a>{{ with site.Params.whatsapp }}<a class="btn ghost" href="https://wa.me/{{ . }}">WhatsApp</a>{{ end }}</div></div>
 <div class="foot">
-<div class="about"><strong>Asif Reman</strong><p>{{ site.Params.description }}</p><a class="btn" href="{{ "/#book" | relURL }}">Book a meeting</a></div>
-<nav aria-label="Services"><h2>Services</h2>{{ range site.Data.home.services }}<a href="{{ "/" | relURL }}#services">{{ .title }}</a>{{ end }}</nav>
-<nav aria-label="Explore"><h2>Explore</h2><a href="{{ "/guides/" | relURL }}">Guides</a><a href="{{ "/posts/" | relURL }}">Articles</a><a href="{{ "/villa/" | relURL }}">Example project</a><a href="{{ "/about/" | relURL }}">About</a><a href="{{ "/index.xml" | relURL }}">RSS feed</a></nav>
-<nav aria-label="Contact"><h2>Contact</h2>{{ with site.Params.whatsapp }}<a href="https://wa.me/{{ . }}">WhatsApp</a>{{ end }}{{ with site.Params.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}{{ with site.Params.email }}<a href="mailto:{{ . }}">Email</a>{{ end }}<a href="https://www.fiverr.com/asifremanbd?public_mode=true">Fiverr</a><a href="https://www.youtube.com/@asifremanbd">YouTube</a><a href="https://www.instagram.com/asifreman">Instagram</a><a href="https://www.pinterest.com/asifreman">Pinterest</a></nav>
+<div class="about"><a class="brand" href="{{ "/" | relURL }}"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#f4b740"/><path d="M11 50 32 13l21 37" fill="none" stroke="#0b1426" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="41" r="6" fill="#0b1426"/></svg><span><b>Asif Reman</b></span></a><p>{{ site.Params.description }}</p>
+<div class="social">{{ with site.Params.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}<a href="https://www.fiverr.com/asifremanbd?public_mode=true">Fiverr</a><a href="https://www.youtube.com/@asifremanbd">YouTube</a><a href="https://www.instagram.com/asifreman">Instagram</a><a href="https://www.pinterest.com/asifreman">Pinterest</a></div></div>
+<nav aria-label="Tutorials and guides"><h2>Guides and tutorials</h2>{{ range (site.GetPage "/guides").Sections.ByWeight }}<a href="{{ .RelPermalink }}">{{ .Title }} <em>{{ len .RegularPagesRecursive }}</em></a>{{ end }}<a href="{{ "/guides/" | relURL }}">All guides</a></nav>
+<nav aria-label="Topics"><h2>Article topics</h2>{{ range (where site.RegularPages "Section" "topics").ByWeight }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}<a href="{{ "/posts/" | relURL }}">All articles</a></nav>
+<nav aria-label="Explore"><h2>Explore</h2><a href="{{ "/" | relURL }}#services">Services</a><a href="{{ "/" | relURL }}#how">How it works</a><a href="{{ "/villa/" | relURL }}">Example project</a><a href="{{ "/about/" | relURL }}">About</a><a href="{{ "/index.xml" | relURL }}">RSS feed</a></nav>
 </div>
-<div class="legal"><span>© {{ now.Year }} Asif Reman, Dhaka, Bangladesh</span><a href="#">Back to top</a></div>
+<div class="legal"><span>© {{ now.Year }} Asif Reman, Dhaka, Bangladesh</span><a class="top" href="#">Back to top ↑</a></div>
 </div></footer>
+<script src="{{ "js/site.js" | relURL }}?v={{ md5 (readFile "static/js/site.js") }}" defer></script>
 {{ block "scripts" . }}{{ end }}
 </body></html>

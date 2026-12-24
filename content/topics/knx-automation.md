@@ -1,6 +1,6 @@
 ---
-title: "KNX & Automation"
+title: "KNX Design & Control"
 weight: 1
 shot: "morning"
-description: "KNX design, sensors, dashboards, audio and voice control that people keep using."
+description: "Planning KNX properly: audio, voice control, outdoor panels and using AI on projects."
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Security & Access"
-weight: 2
+weight: 3
 shot: "sunset"
 description: "Cameras, doorbells, locks and door contacts."
 ---

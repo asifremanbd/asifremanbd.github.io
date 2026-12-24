@@ -1,7 +1,12 @@
 {{/* pages of one topic; posts are classified by tags so new posts need no extra field */}}
 {{ $sec := slice "doorbell on tv" "video doorbell" "door contacts" "access control" "smart lock" "security" "security cameras" "cctv" }}
-{{ $posts := where site.RegularPages "Section" "posts" }}{{ $safe := slice }}{{ $auto := slice }}
-{{ range $posts }}{{ $t := slice }}{{ range .Params.tags }}{{ $t = $t | append (lower .) }}{{ end }}{{ if intersect $t $sec }}{{ $safe = $safe | append . }}{{ else }}{{ $auto = $auto | append . }}{{ end }}{{ end }}
+{{/* first match wins; a post can also set `topic: <slug>` in its front matter */}}
+{{ $live := slice "dashboards" "energy" "smart bathroom automation" "presence sensors" "lighting" "blinds" "heating" }}
+{{ $sense := slice "sensors" "water pressure" "home safety" "monitoring" }}
+{{ $by := dict "security-access" slice "smart-living" slice "sensors-monitoring" slice "knx-automation" slice }}
+{{ range where site.RegularPages "Section" "posts" }}{{ $t := slice }}{{ range .Params.tags }}{{ $t = $t | append (lower .) }}{{ end }}
+{{ $k := .Params.topic }}{{ if not $k }}{{ if intersect $t $sec }}{{ $k = "security-access" }}{{ else if intersect $t $live }}{{ $k = "smart-living" }}{{ else if intersect $t $sense }}{{ $k = "sensors-monitoring" }}{{ else }}{{ $k = "knx-automation" }}{{ end }}{{ end }}
+{{ $by = merge $by (dict $k ((index $by $k | default slice) | append .)) }}{{ end }}
 {{ $out := slice }}
-{{ if eq . "knx-automation" }}{{ $out = $auto }}{{ else if eq . "security-access" }}{{ $out = $safe }}{{ else if eq . "electrical" }}{{ $out = where site.RegularPages "RelPermalink" "like" "^/guides/electrical/" }}{{ else if eq . "solar-battery" }}{{ $out = where site.RegularPages "RelPermalink" "like" "^/guides/solar/" }}{{ end }}
+{{ if eq . "electrical" }}{{ $out = where site.RegularPages "RelPermalink" "like" "^/guides/electrical/" }}{{ else if eq . "solar-battery" }}{{ $out = where site.RegularPages "RelPermalink" "like" "^/guides/solar/" }}{{ else }}{{ $out = index $by . }}{{ end }}
 {{ return $out }}

@@ -23,8 +23,9 @@
 <nav aria-label="Topics"><h2>Article topics</h2>{{ range where (where site.RegularPages "Section" "topics").ByWeight "Params.guides" "!=" true }}<a href="{{ .RelPermalink }}">{{ .Title }} <em>{{ len (partial "topic-pages.html" .File.ContentBaseName) }}</em></a>{{ end }}<a href="{{ "/posts/" | relURL }}">All articles <em>{{ len (where site.RegularPages "Section" "posts") }}</em></a></nav>
 <nav aria-label="Explore"><h2>Explore</h2><a href="{{ "/" | relURL }}#services">Services</a><a href="{{ "/" | relURL }}#how">How it works</a><a href="{{ "/villa/" | relURL }}">Example project</a><a href="{{ "/about/" | relURL }}">About</a><a href="{{ "/index.xml" | relURL }}">RSS feed</a></nav>
 </div>
-<div class="legal"><span>© {{ now.Year }} Asif Reman, Dhaka, Bangladesh</span><a class="top" href="#">Back to top ↑</a></div>
+<div class="legal"><span>© {{ now.Year }} Asif Reman, Dhaka, Bangladesh</span><button type="button" class="cookie" data-consent hidden>Cookie settings</button><a class="top" href="#">Back to top ↑</a></div>
 </div></footer>
+<script src="{{ "js/consent.js" | relURL }}?v={{ md5 (readFile "static/js/consent.js") }}" defer></script>
 <script src="{{ "js/site.js" | relURL }}?v={{ md5 (readFile "static/js/site.js") }}" defer></script>
 {{ block "scripts" . }}{{ end }}
 </body></html>

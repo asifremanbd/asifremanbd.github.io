@@ -13,8 +13,8 @@
 {{ block "hero" . }}{{ partial "pagehead.html" . }}{{ end }}
 <main class="wrap{{ if .IsHome }} home{{ end }}{{ if or .IsPage (and (eq .Section "guides") (not .IsHome)) }} narrow{{ end }}">{{ block "main" . }}{{ end }}</main>
 <footer class="site"><div class="wrap">
-<div class="talk"><div><h2>Have a floor plan? Let us look at it together.</h2><p class="clock" hidden><i></i><span></span></p></div>
-<div class="go"><a class="btn" href="{{ "/#book" | relURL }}">Book a meeting</a>{{ with site.Params.whatsapp }}<a class="btn ghost" href="https://wa.me/{{ . }}">WhatsApp</a>{{ end }}</div></div>
+{{ if not (or .IsHome (eq .RelPermalink "/about/")) }}<div class="talk"><div><h2>Have a floor plan? Let us look at it together.</h2><p class="clock" hidden><i></i><span></span></p></div>
+<div class="go"><a class="btn" href="{{ "/#book" | relURL }}">Book a meeting</a>{{ with site.Params.whatsapp }}<a class="btn ghost" href="https://wa.me/{{ . }}">WhatsApp</a>{{ end }}</div></div>{{ end }}
 <div class="foot">
 <div class="about"><a class="brand" href="{{ "/" | relURL }}"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#f4b740"/><path d="M11 32 32 10l21 22" fill="none" stroke="#0b1426" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="39" width="40" height="19" rx="9.5" fill="#0b1426"/><circle class="knob" cx="21.5" cy="48.5" r="6.5" fill="#fff"/></svg><span><b>Asif Reman</b></span></a><p>{{ site.Params.description }}</p>
 <div class="social">{{ with site.Params.linkedin }}<a href="{{ . }}">LinkedIn</a>{{ end }}<a href="https://www.fiverr.com/asifremanbd?public_mode=true">Fiverr</a><a href="https://www.youtube.com/@asifremanbd">YouTube</a><a href="https://www.instagram.com/asifreman">Instagram</a><a href="https://www.pinterest.com/asifreman">Pinterest</a></div></div>

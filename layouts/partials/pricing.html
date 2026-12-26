@@ -1,0 +1,14 @@
+<button type="button" id="rp-tab" aria-expanded="false" aria-controls="rp" hidden>Plans &amp; pricing</button>
+<aside id="rp" role="dialog" aria-labelledby="rp-title">
+<div class="rp-head"><h2 id="rp-title">Design service packages</h2><button type="button" id="rp-x" aria-label="Close">×</button></div>
+<div class="rp-body">
+<div id="rp-table"></div>
+<a class="rp-cta" href="#book">Get an exact quote</a>
+<div class="rp-terms">
+<p>Prices are starting fees for an apartment or single-floor home. A two-floor home is 35% more. <button type="button" id="rp-two" aria-pressed="false">Show two-floor prices</button></p>
+<p>For three floors or more, we prepare a tailored quote. Your final fee is confirmed after the kickoff meeting and layout review.</p>
+<p>We assume you already have an electrical plan and lighting design. If you need us to prepare them, we quote that separately.</p>
+<p>Delivery times apply to single-floor homes. Hardware and installation are not included. Integrations cover one system of each type and depend on the equipment chosen. Smoke alerts do not replace a certified fire alarm system.</p>
+</div></div></aside>
+<link rel="stylesheet" href="{{ "css/pricing.css" | relURL }}?v={{ md5 (readFile "static/css/pricing.css") }}">
+<script src="{{ "js/pricing.js" | relURL }}?v={{ md5 (readFile "static/js/pricing.js") }}" defer></script>

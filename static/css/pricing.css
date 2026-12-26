@@ -1,0 +1,24 @@
+/* Plans & pricing side panel (front page) */
+#rp-tab,#rp{--w:min(880px,calc(100vw - 52px))}
+#rp-tab{position:fixed;right:0;top:38%;z-index:51;border:0;cursor:pointer;background:var(--navy);color:var(--amber);border-radius:12px 0 0 12px;padding:18px 11px;writing-mode:vertical-rl;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 8px 24px rgba(4,9,20,.35);transition:right .35s ease}
+#rp-tab[hidden]{display:none}#rp-tab.open{right:var(--w)}
+#rp{position:fixed;top:0;right:0;bottom:0;width:var(--w);overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);box-shadow:-12px 0 40px rgba(11,20,38,.25);transform:translateX(105%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s;z-index:50;font:15px/1.55 Inter,system-ui,sans-serif}
+#rp.open{transform:none;visibility:visible;transition:transform .35s ease}
+#rp .rp-head{background:var(--navy);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
+#rp .rp-head h2{margin:0;font-size:18px;color:#fff}#rp-x{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#rp .rp-body{padding:16px}
+#rp table{display:table;overflow:visible;width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;margin:0;font-size:13px}
+#rp th,#rp td{border:0;border-bottom:1px solid var(--line);padding:8px 4px;text-align:center;vertical-align:middle;background:transparent}
+#rp th:first-child,#rp td:first-child{text-align:left;padding-left:10px;width:40%}
+#rp thead th{position:sticky;top:54px;background:#fff;z-index:1;vertical-align:top;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif}
+#rp thead b{display:block;font-size:17px;margin-top:4px}
+#rp tr.g td{background:#eef1f6;font-weight:700}
+#rp tr.g button{all:unset;cursor:pointer;display:block;width:100%}
+#rp button:focus-visible,#rp-tab:focus-visible,#rp a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#rp .y{font-weight:800}#rp .n{color:#a3acbd}
+#rp .rp-cta{display:block;margin-top:14px;text-align:center;background:var(--amber);color:var(--navy);font-weight:700;border-radius:10px;padding:11px;text-decoration:none}
+#rp .rp-terms{margin-top:16px;font-size:13px;color:var(--mut)}#rp .rp-terms p{margin:0 0 10px}
+#rp-two{font:600 13px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 12px;cursor:pointer}
+#rp-two[aria-pressed=true]{background:var(--navy);color:#fff}
+@media(max-width:600px){#rp-tab,#rp{--w:100vw}#rp-tab{font-size:13px;padding:14px 7px}#rp-tab.open{visibility:hidden}#rp .rp-body{padding:8px}#rp th:first-child,#rp td:first-child{width:34%}#rp thead th{padding:8px 1px;font-size:12px}#rp thead b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#rp-tab,#rp,#rp.open{transition:none}}

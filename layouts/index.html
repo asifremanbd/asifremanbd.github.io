@@ -45,4 +45,4 @@
 
 <section class="block" id="articles"><span class="hl">Blog</span><h2>Latest articles</h2><div class="grid three">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></section>
 {{ end }}
-{{ define "scripts" }}<script src="{{ "js/day.js" | relURL }}?v={{ md5 (readFile "static/js/day.js") }}" defer></script><script src="{{ "js/home.js" | relURL }}" defer></script>{{ end }}
+{{ define "scripts" }}{{ partial "pricing.html" . }}<script src="{{ "js/day.js" | relURL }}?v={{ md5 (readFile "static/js/day.js") }}" defer></script><script src="{{ "js/home.js" | relURL }}" defer></script>{{ end }}

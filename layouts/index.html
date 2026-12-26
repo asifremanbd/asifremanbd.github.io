@@ -32,8 +32,6 @@
 </svg><figcaption>Designed in Dhaka, delivered remotely.</figcaption></figure>
 </div></section>
 
-{{ partial "reviews.html" . }}
-
 <section class="block" id="how"><span class="hl">How it works</span><h2>Five clear steps</h2><p class="lead">What happens, and what you receive at each stage.</p>
 <div class="flow"><ol>{{ range $i,$e := $j.steps }}{{ $f := printf "samples/step-%d.webp" (add $i 1) }}<li><b>{{ add $i 1 }}</b><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
 <a class="shot" href="{{ $f | relURL }}" target="_blank" rel="noopener"><img src="{{ $f | relURL }}" alt="Sample: {{ .title }}" loading="lazy"><span>View larger</span></a></li>{{ end }}</ol>
@@ -45,6 +43,8 @@
 {{ range $i,$e := $j.audience }}<div class="panel card{{ if eq $i 0 }} show{{ end }}"><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}</div></section>
 
 {{ partial "book.html" . }}
+
+{{ partial "reviews.html" . }}
 
 <section class="block" id="articles"><span class="hl">Blog</span><h2>Latest articles</h2><div class="grid three">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></section>
 {{ end }}

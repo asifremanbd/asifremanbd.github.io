@@ -10,14 +10,17 @@ if(reach&&!still&&'IntersectionObserver' in window){
   seen(reach.querySelector('.counts'),()=>{const t0=performance.now();const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1600)),e=1-Math.pow(1-k,3);nums.forEach(n=>fmt(n,n.dataset.count*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)},.4);
   seen(reach.querySelector('svg'),()=>reach.classList.add('go'),.35);
 }
-const flow=document.querySelector('.flow');
-if(flow){
-  flow.classList.add('live');
-  const items=[...flow.querySelectorAll('ol>li')],shots=[...flow.querySelectorAll('.sheet a')],label=flow.querySelector('.sheet strong');let cur=-1,queued=false;
-  const update=()=>{queued=false;let n=0;items.forEach((li,i)=>{if(li.getBoundingClientRect().top<innerHeight*.5)n=i});
-    if(n===cur)return;cur=n;items.forEach((li,i)=>{li.classList.toggle('on',i===n);li.classList.toggle('past',i<n)});
-    shots.forEach((a,i)=>a.classList.toggle('show',i===n));label.textContent=items[n].querySelector('h3').textContent};
-  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update)}},{passive:true});update();
+const zoom=document.getElementById('zoom');
+if(zoom&&zoom.showModal){
+  document.querySelectorAll('.flow .shot').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();const t=l.querySelector('img'),i=zoom.querySelector('img');i.src=l.href;i.alt=t.alt;zoom.showModal()}));
+  zoom.addEventListener('click',e=>{if(e.target.tagName!=='IMG')zoom.close()});
+}
+const tl=document.querySelector('.flow');
+if(tl){
+  tl.classList.add('live');
+  const li=[...tl.querySelectorAll('ol>li')];
+  const lit=()=>{let n=0;li.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.6)n=i});li.forEach((x,i)=>{x.classList.toggle('on',i<=n);x.classList.toggle('past',i<n)})};
+  addEventListener('scroll',lit,{passive:true});addEventListener('resize',lit);lit();
 }
 const meet=document.getElementById('meet');
 if(meet)meet.addEventListener('submit',e=>{e.preventDefault();const h=meet.querySelector('.hint'),b=meet.querySelector('button');b.disabled=true;h.textContent='Sending...';

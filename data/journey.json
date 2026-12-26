@@ -2,58 +2,23 @@
  "steps": [
   {
    "title": "Scope",
-   "text": "Your electrical plan and lighting design, and a kickoff call to agree what the building should do.",
-   "gets": [
-    "Kickoff call and layout review",
-    "Room-by-room function list",
-    "Written scope document"
-   ],
-   "done": "",
-   "pkg": "All packages"
+   "text": "We start from your electrical plan and lighting design, then a kickoff call and a layout review to agree what the building should do. You receive a room-by-room function list and a written scope document."
   },
   {
    "title": "BOQ",
-   "text": "A bill of quantities with 2 brand options.",
-   "gets": [
-    "Device list with quantities",
-    "Power supply and panel items",
-    "Cable requirements"
-   ],
-   "done": "",
-   "pkg": "All packages"
+   "text": "You get a bill of quantities with 2 brand options. It lists every device with its quantity, along with the power supply, panel items and cable requirements."
   },
   {
    "title": "Drawings",
-   "text": "Layouts and wiring topology your installer can build from.",
-   "gets": [
-    "Device layout per floor",
-    "Wiring topology",
-    "Panel schedule and riser drawings (Complete)"
-   ],
-   "done": "Done before: ELV security design for a 30-floor hotel; BMS architecture for a commercial high-rise.",
-   "pkg": "All packages"
+   "text": "You receive device layouts for each floor and the wiring topology, clear enough for your installer to build from. The Complete package adds the panel schedule and riser drawings."
   },
   {
    "title": "Programming",
-   "text": "Configuration and testing, remotely with someone on site for the physical connections.",
-   "gets": [
-    "Group address list and device programming",
-    "Scenes, schedules and testing checklist",
-    "ETS project file and user guide"
-   ],
-   "done": "Done before: KNX and DALI hotel guest room control; stage turntable control over Modbus TCP.",
-   "pkg": "Design + Programming and Complete"
+   "text": "The system is configured and tested remotely, with someone on site for the physical connections. You receive the group address list, scenes and schedules, a testing checklist, the ETS project file and a user guide."
   },
   {
    "title": "Installer support",
-   "text": "Answers while the installation is under way.",
-   "gets": [
-    "Wiring questions by chat",
-    "Site photo checks and installer quotation review",
-    "As-built drawings"
-   ],
-   "done": "",
-   "pkg": "Complete"
+   "text": "While the installation is under way, your wiring questions are answered by chat, site photos are checked and your installer's quotation is reviewed. You also receive as-built drawings."
   }
  ],
  "audience": [

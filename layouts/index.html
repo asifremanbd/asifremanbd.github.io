@@ -21,7 +21,7 @@
 <div class="reach">
 <dl class="counts">
 <div><dt data-count="14">14</dt><dd>countries I have delivered projects to</dd></div>
-<div><dt data-count="4.8" data-suffix="★">4.8★</dt><dd>rating on <a href="https://www.fiverr.com/asifremanbd?public_mode=true">Fiverr. Read the client reviews</a></dd></div>
+<div><dt data-count="4.9">4.9</dt><dd>rating on <a href="https://www.fiverr.com/asifremanbd?public_mode=true">Fiverr. Read the client reviews</a></dd></div>
 <div><dt data-count="50" data-suffix="+">50+</dt><dd>projects delivered</dd></div>
 </dl>
 <figure class="routes"><svg viewBox="185 55 605 285" role="img" aria-label="World map with lines from Dhaka to client countries">
@@ -33,10 +33,10 @@
 </div></section>
 
 <section class="block" id="how"><span class="hl">How it works</span><h2>Five clear steps</h2><p class="lead">What happens, and what you receive at each stage.</p>
-<div class="flow"><ol>{{ range $i,$e := $j.steps }}{{ $f := printf "samples/step-%d.webp" (add $i 1) }}<li><b>{{ add $i 1 }}</b><h3>{{ .title }}</h3>{{ with .pkg }}<p class="pkg">{{ . }}</p>{{ end }}<p>{{ .text }}</p><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul>{{ with .done }}<p class="done">{{ . }}</p>{{ end }}
-<a class="inline" href="{{ $f | relURL }}" target="_blank" rel="noopener"><img src="{{ $f | relURL }}" alt="Sample: {{ .title }}" loading="lazy"></a></li>{{ end }}</ol>
-<div class="sheetcol"><div class="sheet">{{ range $i,$e := $j.steps }}{{ $f := printf "samples/step-%d.webp" (add $i 1) }}<a href="{{ $f | relURL }}" target="_blank" rel="noopener"{{ if eq $i 0 }} class="show"{{ end }}><img src="{{ $f | relURL }}" alt="Sample: {{ .title }}"></a>{{ end }}
-<p><span>Sample from a real project, client details removed</span><strong>{{ (index $j.steps 0).title }}</strong></p></div></div></div></section>
+<div class="flow"><ol>{{ range $i,$e := $j.steps }}{{ $f := printf "samples/step-%d.webp" (add $i 1) }}<li><b>{{ add $i 1 }}</b><div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
+<a class="shot" href="{{ $f | relURL }}" target="_blank" rel="noopener"><img src="{{ $f | relURL }}" alt="Sample: {{ .title }}" loading="lazy"><span>View larger</span></a></li>{{ end }}</ol>
+<p class="samples">Samples are from real projects, with client details removed.</p></div>
+<dialog id="zoom" aria-label="Sample, enlarged"><button type="button" aria-label="Close">×</button><img alt=""></dialog></section>
 
 <section class="block" id="who"><span class="hl">Who it is for</span><h2>Which one are you?</h2>
 <div class="tabs" data-tabs><div class="tablist chips">{{ range $i,$e := $j.audience }}<button type="button" aria-pressed="{{ eq $i 0 }}">{{ .title }}</button>{{ end }}</div>

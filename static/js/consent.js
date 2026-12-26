@@ -24,7 +24,7 @@
           seen.unobserve(x.target); mark('view_' + x.target.id);
         });
       }, { rootMargin: '0px 0px -40% 0px' });
-      ['services', 'clients', 'how', 'who', 'book', 'articles'].forEach(function (id) {
+      ['services', 'clients', 'reviews', 'how', 'who', 'book', 'articles'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) seen.observe(el);
       });

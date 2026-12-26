@@ -1,0 +1,12 @@
+<section class="block rv" id="reviews" aria-label="Reviews"><span class="hl">Reviews</span><h2>Feedback on my work</h2>
+{{ range $row := seq 0 1 }}<div class="rv-row{{ if $row }} back{{ end }}"><div class="rv-track">{{ range $copy := seq 0 1 }}{{ range $i, $r := site.Data.reviews }}{{ if eq (mod $i 2) $row }}
+<button type="button" class="rv-card{{ if $copy }} dup" tabindex="-1" aria-hidden="true{{ end }}">
+<span class="rv-head"><span class="rv-av">{{ substr $r.name 0 1 | upper }}</span><span class="rv-who"><b>{{ $r.name }}</b><small>{{ with $r.flag }}{{ . }} {{ end }}{{ $r.who }}</small></span>
+<svg class="rv-src {{ $r.src }}" viewBox="0 0 24 24" role="img" aria-label="{{ $r.src }}"><path d="{{ index site.Data.brands $r.src }}"/></svg></span>
+{{ with $r.stars }}<span class="rv-stars">★★★★★ {{ . }}</span>{{ end }}
+<span class="rv-text">{{ $r.text }}</span>
+{{ with $r.cat }}<span class="rv-cat">{{ . }}</span>{{ end }}{{ with $r.img }}<img hidden loading="lazy" src="{{ printf "reviews/%s.jpg" . | relURL }}" alt="Work sample attached to this review">{{ end }}
+</button>{{ end }}{{ end }}{{ end }}</div></div>
+{{ end }}<button type="button" class="rv-pause" aria-pressed="false">Pause</button>
+<dialog class="rv-full" aria-label="Full review"><button type="button" class="rv-close" aria-label="Close">×</button><div></div></dialog>
+</section>

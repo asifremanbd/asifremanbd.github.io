@@ -2,53 +2,58 @@
  "steps": [
   {
    "title": "Scope",
-   "text": "Your electrical drawings and a call to agree what the building should do.",
+   "text": "Your electrical plan and lighting design, and a kickoff call to agree what the building should do.",
    "gets": [
+    "Kickoff call and layout review",
     "Room-by-room function list",
-    "Systems to include",
-    "Open questions for your architect"
+    "Written scope document"
    ],
-   "done": ""
+   "done": "",
+   "pkg": "All packages"
   },
   {
    "title": "BOQ",
-   "text": "A bill of quantities on your chosen brand.",
+   "text": "A bill of quantities with 2 brand options.",
    "gets": [
-    "Devices per room",
-    "Quantities and part numbers",
-    "Options to fit the budget"
+    "Device list with quantities",
+    "Power supply and panel items",
+    "Cable requirements"
    ],
-   "done": ""
+   "done": "",
+   "pkg": "All packages"
   },
   {
    "title": "Drawings",
-   "text": "Layouts and schematics your installer can build from.",
+   "text": "Layouts and wiring topology your installer can build from.",
    "gets": [
-    "Wiring and device layouts",
-    "Cabinet planning and riser diagrams",
-    "CCTV, alarm, intercom and data points"
+    "Device layout per floor",
+    "Wiring topology",
+    "Panel schedule and riser drawings (Complete)"
    ],
-   "done": "Done before: ELV security design for a 30-floor hotel; BMS architecture for a commercial high-rise."
-  },
-  {
-   "title": "Installer support",
-   "text": "Answers while the installation is under way.",
-   "gets": [
-    "Cable and back box questions",
-    "Changes marked on the drawings",
-    "As-built drawings"
-   ],
-   "done": ""
+   "done": "Done before: ELV security design for a 30-floor hotel; BMS architecture for a commercial high-rise.",
+   "pkg": "All packages"
   },
   {
    "title": "Programming",
    "text": "Configuration and testing, remotely with someone on site for the physical connections.",
    "gets": [
-    "ETS project or controller configuration",
-    "Scenes and schedules tested",
-    "Handover notes"
+    "Group address list and device programming",
+    "Scenes, schedules and testing checklist",
+    "ETS project file and user guide"
    ],
-   "done": "Done before: KNX and DALI hotel guest room control; stage turntable control over Modbus TCP."
+   "done": "Done before: KNX and DALI hotel guest room control; stage turntable control over Modbus TCP.",
+   "pkg": "Design + Programming and Complete"
+  },
+  {
+   "title": "Installer support",
+   "text": "Answers while the installation is under way.",
+   "gets": [
+    "Wiring questions by chat",
+    "Site photo checks and installer quotation review",
+    "As-built drawings"
+   ],
+   "done": "",
+   "pkg": "Complete"
   }
  ],
  "audience": [
@@ -57,7 +62,7 @@
    "text": "Planning your own smart home and want to get the wiring right first time.",
    "gets": [
     "A plan before the walls close",
-    "A shopping list on your brand",
+    "A device list with 2 brand options",
     "Programming help when you are ready"
    ]
   },

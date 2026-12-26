@@ -113,6 +113,7 @@ ul.check{list-style:none;padding-left:4px}ul.check li::before{content:"☐ ";fon
 .reach{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,11fr);gap:32px;align-items:center}
 .counts{margin:0}.counts div{border-top:1px solid #c9d0dc;padding:14px 0 18px}.counts dt{font:800 clamp(44px,5vw,64px)/1.05 'Plus Jakarta Sans',sans-serif;color:var(--navy);font-variant-numeric:tabular-nums}
 .counts dd{margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.45}
+.counts dt.score::after{content:"/5";margin-left:4px;font-size:.45em;color:var(--mut)}
 .routes{margin:0}.routes svg{display:block;width:100%;height:auto;overflow:hidden}.routes figcaption{color:var(--mut);font-size:14px;text-align:right}
 #dots circle{fill:#b7c0d0}
 .arc{fill:none;stroke:#d98e04;stroke-width:1.3;stroke-linecap:round}

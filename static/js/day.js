@@ -3,7 +3,7 @@ const day=document.getElementById('day');if(!day)return;
 const D=JSON.parse(document.getElementById('day-data').textContent),q=s=>day.querySelector(s),
 stage=q('.day-stage'),frame=q('.day-frame'),shots=[...day.querySelectorAll('.day-shot')],steps=[...day.querySelectorAll('.day-steps div')],
 links=[...day.querySelectorAll('.day-line a')],lines=q('.day-lines'),tags=q('.day-tags'),hint=q('.day-hint'),
-header=document.querySelector('header.site'),IW=1344,IH=756;
+header=document.querySelector('header.site'),IW=1344,IH=756,START=+day.dataset.start||0;
 let jumping=false,leaving=false,cur=-1,box={x:0,y:0,k:1},wait=false;
 const load=i=>{const e=shots[i];if(e&&e.dataset.src){e.sizes='100vw';e.srcset=e.dataset.srcset;e.src=e.dataset.src;delete e.dataset.src}};
 function layout(){
@@ -88,6 +88,24 @@ addEventListener('click',e=>{
 });
 const first=target(location.hash);
 if(first){jumping=true;if(document.readyState==='complete')jump(first);else addEventListener('load',()=>jump(first))}
-layout();draw();
+layout();
+// every visit lands on scene START (Sunset): scrolling down goes on to the later scenes, scrolling up
+// goes back through the earlier ones. A link to a scene (#day-N) lands on that scene, a link to a
+// section is kept, and so is a reload or back/forward to a position below the story.
+if(START&&!first){
+ const m=/^#day-(\d+)$/.exec(location.hash),to=m&&D[m[1]-1]?m[1]-1:START;
+ // the browser would put an old position inside the story back, so restoring is done here instead
+ history.scrollRestoration='manual';
+ const KEY='reman-y',h=steps[0].offsetHeight,top=()=>scrollY+day.getBoundingClientRect().top-header.offsetHeight,
+ nav=(performance.getEntriesByType('navigation')[0]||{}).type;
+ let saved=NaN;try{saved=parseFloat(sessionStorage.getItem(KEY))}catch(e){}
+ const below=(nav==='reload'||nav==='back_forward')&&saved>top()+(D.length-1+.02)*h;
+ const land=()=>{document.documentElement.classList.remove('day-snap');scrollTo({top:below?saved:top()+to*h,behavior:'instant'})};
+ land();
+ if(below){let moved=false;for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,()=>moved=true,{once:true,passive:true});
+  addEventListener('load',()=>{if(!moved){land();on()}})}
+ addEventListener('pagehide',()=>{try{sessionStorage.setItem(KEY,scrollY)}catch(e){}});
+}
+draw();
 addEventListener('load',()=>setTimeout(()=>shots.forEach((_,i)=>load(i)),600));
 })();

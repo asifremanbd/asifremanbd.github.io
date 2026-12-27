@@ -1,11 +1,11 @@
-{{ define "hero" }}{{ $day := site.Data.day }}{{ $f := index $day 0 }}<section class="day" id="day" aria-label="One day in a smart home, illustration">
+{{ define "hero" }}{{ $day := site.Data.day }}{{ $start := 5 }}{{ $f := index $day $start }}<section class="day" id="day" data-start="{{ $start }}" aria-label="One day in a smart home, illustration">
 <div class="day-stage">
-<div class="day-frame">{{ range $i,$d := $day }}{{ $n := add $i 1 }}<img class="day-shot{{ if eq $i 0 }} show{{ end }}" {{ if eq $i 0 }}src="{{ printf "/day/%d.webp" $n | relURL }}" srcset="{{ printf "/day/%d-sm.webp" $n | relURL }} 900w, {{ printf "/day/%d.webp" $n | relURL }} 1344w"{{ else }}data-src="{{ printf "/day/%d.webp" $n | relURL }}" data-srcset="{{ printf "/day/%d-sm.webp" $n | relURL }} 900w, {{ printf "/day/%d.webp" $n | relURL }} 1344w"{{ end }} sizes="100vw" width="1344" height="756" alt="{{ $d.name }} at {{ $d.time }}: {{ delimit $d.actions ", " }}">{{ end }}</div>
+<div class="day-frame">{{ range $i,$d := $day }}{{ $n := add $i 1 }}<img class="day-shot{{ if eq $i $start }} show{{ end }}" {{ if eq $i $start }}src="{{ printf "/day/%d.webp" $n | relURL }}" srcset="{{ printf "/day/%d-sm.webp" $n | relURL }} 900w, {{ printf "/day/%d.webp" $n | relURL }} 1344w"{{ else }}data-src="{{ printf "/day/%d.webp" $n | relURL }}" data-srcset="{{ printf "/day/%d-sm.webp" $n | relURL }} 900w, {{ printf "/day/%d.webp" $n | relURL }} 1344w"{{ end }} sizes="100vw" width="1344" height="756" alt="{{ $d.name }} at {{ $d.time }}: {{ delimit $d.actions ", " }}">{{ end }}</div>
 <svg class="day-lines" aria-hidden="true"></svg><div class="day-tags" aria-hidden="true"></div>
 <div class="day-card"><h1>{{ site.Params.description }}</h1><p class="day-time">{{ $f.time }}</p><h2>{{ $f.name }}</h2><p class="day-trig">Trigger: <span>{{ $f.trigger }}</span></p></div>
 <ul class="day-acts" aria-live="polite">{{ range $f.actions }}<li>{{ . }}</li>{{ end }}</ul>
-<a class="day-hint" href="#day-2"><i></i><span>Scroll</span></a>
-<nav class="day-line" aria-label="Scenes">{{ range $i,$d := $day }}<a href="#day-{{ add $i 1 }}"{{ if eq $i 0 }} aria-current="true"{{ end }}><b></b><strong>{{ $d.time }}</strong><span>{{ $d.short }}</span></a>{{ end }}</nav>
+<a class="day-hint" href="#day-{{ add $start 2 }}"><i></i><span>Scroll</span></a>
+<nav class="day-line" aria-label="Scenes">{{ range $i,$d := $day }}<a href="#day-{{ add $i 1 }}"{{ if eq $i $start }} aria-current="true"{{ end }}><b></b><strong>{{ $d.time }}</strong><span>{{ $d.short }}</span></a>{{ end }}</nav>
 </div>
 <div class="day-steps">{{ range $i,$d := $day }}<div id="day-{{ add $i 1 }}"></div>{{ end }}</div>
 <script type="application/json" id="day-data">{{ $day | jsonify | safeJS }}</script>

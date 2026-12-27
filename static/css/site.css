@@ -105,22 +105,29 @@ ul.check{list-style:none;padding-left:4px}ul.check li::before{content:"☐ ";fon
 .sample{border:2px dashed var(--line);border-radius:12px;min-height:180px;display:grid;place-items:center;text-align:center;color:var(--mut);padding:16px}
 @media(max-width:800px){.panel.show{grid-template-columns:minmax(0,1fr)}}
 /* Who it is for: portrait tabs, then problem and what to expect */
-.who-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 16px}
-.who-tabs button{display:grid;justify-items:center;gap:10px;padding:16px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--mut);font:600 14.5px/1.3 Inter,sans-serif;cursor:pointer;transition:border-color .2s,box-shadow .2s,color .2s}
-.who-tabs img{width:84px;height:84px;border-radius:50%;object-fit:cover;outline:3px solid transparent;outline-offset:3px;filter:saturate(.75);transition:outline-color .2s,filter .2s}
-.who-tabs button:hover{border-color:#c9d0dc;color:var(--ink)}
-.who-tabs button[aria-pressed=true]{border-color:var(--navy);color:var(--ink);box-shadow:0 6px 18px rgba(11,20,38,.1)}
-.who-tabs button[aria-pressed=true] img{outline-color:var(--amber);filter:none}
-#who .panel.show{grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start;padding:24px}
-#who .panel>img{border-radius:12px;height:auto}
-#who .panel h3{margin:0 0 10px;font-size:1.35rem}
-#who .panel h4{margin:14px 0 4px;font:600 12.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink)}
-#who .panel p{margin:0}
-#who .panel ul{margin:6px 0 0;padding-left:20px}
-#who .panel li{margin:4px 0}
-@media(max-width:800px){.who-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.who-tabs button{grid-template-columns:52px minmax(0,1fr);justify-items:start;align-items:center;text-align:left;padding:10px 12px;font-size:13.5px}.who-tabs img{width:52px;height:52px;outline-width:2px;outline-offset:2px}
-#who .panel.show{grid-template-columns:minmax(0,1fr);padding:18px}#who .panel>img{display:none}}
-@media(prefers-reduced-motion:reduce){.who-tabs button,.who-tabs img{transition:none}}
+.who{max-width:920px;margin:0 auto}
+.who-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.who-tabs button{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:6px 0;border:0;background:none;text-align:left;font:600 14.5px/1.3 Inter,sans-serif;color:#98a1b3;cursor:pointer}
+.who-tabs button:hover,.who-tabs button[aria-pressed=true]{color:var(--ink)}
+.who-bar{display:block;width:100%;height:3px;border-radius:3px;background:var(--line);overflow:hidden}.who-bar i{display:block;width:0;height:100%;background:var(--amber)}
+.who-tabs [aria-pressed=true] i{animation:who-load 5s linear forwards}.who.wait .who-tabs i{animation-play-state:paused}@keyframes who-load{to{width:100%}}
+.who-stage{display:grid;margin-top:16px}
+.who-p{grid-area:1/1;visibility:hidden;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);height:350px}
+.who-p.show{visibility:visible}
+.who-p::before{content:"";position:absolute;inset:58px 0 0;z-index:-1;border-radius:18px;background:linear-gradient(180deg,#fff,#e9edf3);box-shadow:0 8px 26px rgba(11,20,38,.07)}
+.who-fig{display:flex;align-items:flex-end;justify-content:center;min-height:0;overflow:hidden;border-bottom-left-radius:18px}.who-fig img{display:block;flex:none;height:100%;width:auto;max-width:none}
+.who-txt{align-self:end;height:292px;display:flex;flex-direction:column;justify-content:center;padding:0 24px 0 4px}
+.who-txt h3{margin:0 0 34px;font-size:1.55rem;line-height:1.18}
+.who-txt ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.who-txt li{display:flex;align-items:center;gap:10px;min-height:66px;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:13.5px;line-height:1.25}
+.who-txt svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.who-p.show .who-fig img,.who-p.show .who-txt{animation:who-in .6s cubic-bezier(.2,.7,.2,1)}@keyframes who-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:860px){
+.who-tabs{gap:8px}.who-tabs button{font-size:11.5px}
+.who-p{grid-template-columns:minmax(0,1fr);grid-template-rows:215px auto;height:auto}.who-p::before{inset:46px 0 0;background:#e9edf3}
+.who-fig{border-radius:0}.who-txt{align-self:start;height:auto;justify-content:flex-start;padding:18px 12px 14px}
+.who-txt h3{margin-bottom:22px;font-size:1.25rem}.who-txt ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.who-txt li{min-height:56px;padding:8px 10px;font-size:12.5px}.who-txt svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.who-tabs [aria-pressed=true] i{animation:none;width:100%}.who-p.show .who-fig img,.who-p.show .who-txt{animation:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 
 @media(max-width:600px){.grid,.grid.three,.grid.four,.steps,.stats{grid-template-columns:minmax(0,1fr)}}

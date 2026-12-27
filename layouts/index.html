@@ -38,9 +38,9 @@
 <p class="samples">Samples are from real projects, with client details removed.</p></div>
 <dialog id="zoom" aria-label="Sample, enlarged"><button type="button" aria-label="Close">×</button><img alt=""></dialog></section>
 
-<section class="block" id="who"><span class="hl">Who it is for</span><h2>Which one are you?</h2>
-<div class="tabs" data-tabs><div class="tablist who-tabs">{{ range $i,$e := $j.audience }}<button type="button" aria-pressed="{{ eq $i 0 }}"><img src="{{ printf "/who/%s.webp" .img | relURL }}" alt="" width="96" height="96" loading="lazy"><span>{{ .title }}</span></button>{{ end }}</div>
-{{ range $i,$e := $j.audience }}<div class="panel card{{ if eq $i 0 }} show{{ end }}"><img src="{{ printf "/who/%s.webp" .img | relURL }}" alt="Illustration of a typical client: {{ .title }}" width="480" height="480" loading="lazy"><div><h3>{{ .title }}</h3><h4>Your problem</h4><p>{{ .problem }}</p><h4>What you can expect from me</h4><ul>{{ range .gets }}<li>{{ . }}</li>{{ end }}</ul></div></div>{{ end }}</div></section>
+<section class="block" id="who"><div class="who"><h2>Where I fit in your project</h2>
+<div class="who-tabs">{{ range $i,$e := $j.audience }}<button type="button" aria-pressed="{{ eq $i 0 }}"><span>{{ .title }}</span><span class="who-bar"><i></i></span></button>{{ end }}</div>
+<div class="who-stage">{{ range $i,$e := $j.audience }}<div class="who-p{{ if eq $i 0 }} show{{ end }}"><div class="who-fig"><img src="{{ printf "/who/%s-cut.webp" .img | relURL }}" alt="Illustration of a typical client: {{ .title }}" width="{{ .w }}" height="{{ .ht }}" loading="lazy"></div><div class="who-txt"><h3>{{ .h }}</h3><ul>{{ range .points }}<li><svg viewBox="0 0 24 24" aria-hidden="true">{{ index $j.icons .icon | safeHTML }}</svg><span>{{ .text }}</span></li>{{ end }}</ul></div></div>{{ end }}</div></div></section>
 
 {{ partial "book.html" . }}
 
@@ -48,4 +48,4 @@
 
 <section class="block" id="articles"><span class="hl">Blog</span><h2>Latest articles</h2><div class="grid three">{{ range first 6 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</div><p><a href="{{ "/posts/" | relURL }}">All articles →</a></p></section>
 {{ end }}
-{{ define "scripts" }}{{ partial "pricing.html" . }}<script src="{{ "js/day.js" | relURL }}?v={{ md5 (readFile "static/js/day.js") }}" defer></script><script src="{{ "js/home.js" | relURL }}" defer></script><script src="{{ "js/reviews.js" | relURL }}?v={{ md5 (readFile "static/js/reviews.js") }}" defer></script>{{ end }}
+{{ define "scripts" }}{{ partial "pricing.html" . }}<script src="{{ "js/day.js" | relURL }}?v={{ md5 (readFile "static/js/day.js") }}" defer></script><script src="{{ "js/home.js" | relURL }}" defer></script><script src="{{ "js/who.js" | relURL }}?v={{ md5 (readFile "static/js/who.js") }}" defer></script><script src="{{ "js/reviews.js" | relURL }}?v={{ md5 (readFile "static/js/reviews.js") }}" defer></script>{{ end }}

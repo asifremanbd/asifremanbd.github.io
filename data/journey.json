@@ -25,42 +25,153 @@
   {
    "title": "System integrators",
    "img": "integrator",
-   "problem": "You have more jobs than design hours. Drawings, BOQs and programming pile up and hold back the projects you have already won.",
-   "gets": [
-    "Drawings and BOQs in your format",
-    "ETS programming done remotely, to your naming and standards",
-    "An extra pair of hands per project, without a new hire"
+   "h": "More jobs than design hours",
+   "w": 720,
+   "ht": 668,
+   "points": [
+    {
+     "icon": "tag",
+     "text": "White-label delivery"
+    },
+    {
+     "icon": "lock",
+     "text": "NDA on request"
+    },
+    {
+     "icon": "draw",
+     "text": "Drawings & BOQ"
+    },
+    {
+     "icon": "code",
+     "text": "Remote ETS programming"
+    },
+    {
+     "icon": "rule",
+     "text": "Your naming & standards"
+    },
+    {
+     "icon": "team",
+     "text": "No new hire"
+    }
    ]
   },
   {
    "title": "Electrical contractors",
    "img": "contractor",
-   "problem": "A client wants KNX or DALI and you can do the installation, but the design and the ETS programming take time you do not have, or sit outside your everyday work.",
-   "gets": [
-    "Wiring and cabinet drawings you can build from",
-    "A device list you can price and order",
-    "Remote programming while you make the connections on site"
+   "h": "The client wants KNX, and you install",
+   "w": 720,
+   "ht": 668,
+   "points": [
+    {
+     "icon": "draw",
+     "text": "Build-ready drawings"
+    },
+    {
+     "icon": "box",
+     "text": "Panel & wiring schematics"
+    },
+    {
+     "icon": "list",
+     "text": "Device list to price"
+    },
+    {
+     "icon": "remote",
+     "text": "Remote programming"
+    },
+    {
+     "icon": "help",
+     "text": "Support while you connect"
+    },
+    {
+     "icon": "doc",
+     "text": "As-built handover"
+    }
    ]
   },
   {
    "title": "Homeowners & DIY builders",
    "img": "homeowner",
-   "problem": "You are building or renovating and want a smart home, but nobody has told you what to wire before the walls close. Installers quote different systems and you cannot compare them.",
-   "gets": [
-    "A room-by-room plan of what goes where, ready before first fix",
-    "A device list with two brand options, so you can compare prices",
-    "Drawings your electrician can wire from, and programming when the house is ready"
+   "h": "Not sure what to wire before the walls close",
+   "w": 720,
+   "ht": 679,
+   "points": [
+    {
+     "icon": "open",
+     "text": "Open-standard KNX"
+    },
+    {
+     "icon": "scale",
+     "text": "No product pushing"
+    },
+    {
+     "icon": "plan",
+     "text": "Room-by-room plan"
+    },
+    {
+     "icon": "two",
+     "text": "Two brand options"
+    },
+    {
+     "icon": "draw",
+     "text": "Drawings to wire from"
+    },
+    {
+     "icon": "code",
+     "text": "Programming when ready"
+    }
    ]
   },
   {
-   "title": "Facility managers",
-   "img": "facility",
-   "problem": "Equipment from different suppliers sits in separate systems. You cannot see the building in one place, and nobody has a current record of what is installed.",
-   "gets": [
-    "A plan for bringing the equipment into one view",
-    "Dashboards for Modbus and BACnet devices",
-    "Documentation of what is installed and how it connects"
+   "title": "Consultants",
+   "img": "consultant",
+   "h": "Specs that have to work on site",
+   "w": 720,
+   "ht": 671,
+   "points": [
+    {
+     "icon": "bulb",
+     "text": "Design input early"
+    },
+    {
+     "icon": "layers",
+     "text": "KNX, DALI & ELV"
+    },
+    {
+     "icon": "list",
+     "text": "Tender drawings & BOQ"
+    },
+    {
+     "icon": "scale",
+     "text": "Vendor-neutral spec"
+    },
+    {
+     "icon": "doc",
+     "text": "DWG + PDF"
+    },
+    {
+     "icon": "help",
+     "text": "Remote technical support"
+    }
    ]
   }
- ]
+ ],
+ "icons": {
+  "draw": "<path d=\"M4 4h16v16H4z\"/><path d=\"M4 10h9v10M13 10V4M13 15h7\"/>",
+  "code": "<path d=\"M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12\"/>",
+  "team": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20c0-4 3-6 6-6s6 2 6 6M18 8v6M15 11h6\"/>",
+  "list": "<path d=\"M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5\"/>",
+  "remote": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 21h8M9 11a4 4 0 0 1 6 0M11.5 13.5h1\"/>",
+  "plan": "<path d=\"M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6\"/>",
+  "two": "<rect x=\"3\" y=\"5\" width=\"8\" height=\"14\" rx=\"1.5\"/><rect x=\"13\" y=\"5\" width=\"8\" height=\"14\" rx=\"1.5\"/><path d=\"M6 9h2M16 9h2\"/>",
+  "doc": "<path d=\"M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6\"/>",
+  "tag": "<path d=\"M3 12V4h8l10 10-8 8z\"/><path d=\"M7.5 8h.5\"/>",
+  "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/>",
+  "rule": "<path d=\"M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2\"/>",
+  "open": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18\"/>",
+  "scale": "<path d=\"M12 4v16M7 20h10M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z\"/>",
+  "box": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M4 9h16M4 15h16M9 3v18\"/>",
+  "bulb": "<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 11c-.5.5-.5 1-.5 1H9s0-.5-.5-1A6 6 0 0 1 12 3z\"/>",
+  "layers": "<path d=\"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5\"/>",
+  "help": "<path d=\"M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v5H4zM17 13h3v5h-3zM19 18c0 2-3 3-6 3\"/>"
+ }
 }

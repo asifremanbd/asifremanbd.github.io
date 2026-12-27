@@ -23,57 +23,43 @@
  ],
  "audience": [
   {
+   "title": "System integrators",
+   "img": "integrator",
+   "problem": "You have more jobs than design hours. Drawings, BOQs and programming pile up and hold back the projects you have already won.",
+   "gets": [
+    "Drawings and BOQs in your format",
+    "ETS programming done remotely, to your naming and standards",
+    "An extra pair of hands per project, without a new hire"
+   ]
+  },
+  {
+   "title": "Electrical contractors",
+   "img": "contractor",
+   "problem": "A client wants KNX or DALI and you can do the installation, but the design and the ETS programming take time you do not have, or sit outside your everyday work.",
+   "gets": [
+    "Wiring and cabinet drawings you can build from",
+    "A device list you can price and order",
+    "Remote programming while you make the connections on site"
+   ]
+  },
+  {
    "title": "Homeowners & DIY builders",
-   "text": "Planning your own smart home and want to get the wiring right first time.",
+   "img": "homeowner",
+   "problem": "You are building or renovating and want a smart home, but nobody has told you what to wire before the walls close. Installers quote different systems and you cannot compare them.",
    "gets": [
-    "A plan before the walls close",
-    "A device list with 2 brand options",
-    "Programming help when you are ready"
-   ]
-  },
-  {
-   "title": "Electricians",
-   "text": "You install; the automation design and programming come to you ready.",
-   "gets": [
-    "Wiring and cabinet drawings",
-    "Device list",
-    "Remote programming support"
-   ]
-  },
-  {
-   "title": "Architects",
-   "text": "Smart systems planned into your drawings from the start.",
-   "gets": [
-    "ELV and control layouts on your DWGs",
-    "Space and cabinet requirements",
-    "Coordination notes"
+    "A room-by-room plan of what goes where, ready before first fix",
+    "A device list with two brand options, so you can compare prices",
+    "Drawings your electrician can wire from, and programming when the house is ready"
    ]
   },
   {
    "title": "Facility managers",
-   "text": "See and control building equipment in one place.",
+   "img": "facility",
+   "problem": "Equipment from different suppliers sits in separate systems. You cannot see the building in one place, and nobody has a current record of what is installed.",
    "gets": [
-    "BMS architecture",
-    "Modbus and BACnet dashboards",
-    "Documentation of what is installed"
-   ]
-  },
-  {
-   "title": "System integrators",
-   "text": "Extra design and programming hands for your smart home jobs.",
-   "gets": [
-    "Drawings and BOQs",
-    "ETS and controller programming",
-    "Predictive Wi-Fi reports"
-   ]
-  },
-  {
-   "title": "Consultants",
-   "text": "Low-current design packages for your projects.",
-   "gets": [
-    "ELV design and BOQ",
-    "Riser and schematic diagrams",
-    "BMS and hotel room management"
+    "A plan for bringing the equipment into one view",
+    "Dashboards for Modbus and BACnet devices",
+    "Documentation of what is installed and how it connects"
    ]
   }
  ]

@@ -1,35 +1,80 @@
-/* Plans & pricing side panel. Prices: FEE = design + programming, single floor */
-(()=>{
-const FEE=1375,SHARE=.35;
-const $=s=>document.querySelector(s),eur=n=>'€'+Math.round(n).toLocaleString('en-GB');
-const P=[['Design',FEE*SHARE],['Design + Programming',FEE],['Complete',null]];
-// [group, packages that include it (bit per column), items]
-const G=[
-['Scope definition',[1,1,1],['Kickoff call','Layout review','Room-by-room function list','Written scope document']],
-['BOQ with brand options',[1,1,1],['Device list with quantities','2 brand options','Power supply and panel items','Cable requirements']],
-['Layouts and design',[1,1,1],['Device layout per floor','Wiring topology',['Panel / DB schedule',[0,0,1]],['Riser drawings',[0,0,1]]]],
-['Programming and commissioning',[0,1,1],['Group address list','Device programming (remote)','Scenes and schedules','Testing checklist','ETS project file handover','User guide']],
-['Installer / electrician support',[0,0,1],['Wiring questions by chat','Site photo checks','Installer quotation review','As-built drawings']],
-['Systems and integrations',[1,1,1],[['Lighting control',[1,1,1]],['Blinds and shading',[1,1,1]],['Air conditioning and heating',[1,1,1]],['Energy monitoring',[1,1,1]],['Water leak and smoke alerts',[1,1,1]],['Weather station',[1,1,1]],['Video intercom, gate and garage',[1,1,1]],['Intruder alarm',[1,1,1]],['CCTV cameras',[1,1,1]],['Access control and smart locks',[1,1,1]],['Voice control',[0,0,1]],['Multiroom audio and AV',[0,0,1]],['Solar, battery and EV charger',[0,0,1]],['Home Assistant dashboard',[0,0,1]],['Modbus, BACnet and Matter integration',[0,0,1]],['Other systems on request',[0,0,1]]]]];
-const INFO=[['Delivery (working days)',['7–10','12–17','By project']],['Revisions',['1','2','3']],['Support after handover',['2 weeks','1 month','3 months']]];
-const mark=v=>typeof v=='string'?v:v?'<span class="y" aria-label="Included">✓</span>':'<span class="n" aria-label="Not included">–</span>';
-const narrow=innerWidth<=600;
-if(narrow){P[1][0]='+ Program';}
-$('#rp-table').innerHTML=`<table><thead><tr><th>What you get</th>${P.map(([n,p])=>`<th>${n}<b>${p?(narrow?'':'From ')+eur(p):(narrow?'Quote':'Custom quote')}</b></th>`).join('')}</tr></thead>`
-+`<tbody>${INFO.map(([n,v])=>`<tr><td>${n}</td>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>`
-+G.map(([n,inc,items],i)=>`<tbody><tr class="g"><td><button aria-expanded="false">▸ ${n}</button></td>${inc.map(v=>`<td>${mark(v)}</td>`).join('')}</tr>${items.map(it=>{const [x,own]=Array.isArray(it)?it:[it,inc];return `<tr class="i" hidden><td>${x}</td>${own.map(v=>`<td>${mark(v)}</td>`).join('')}</tr>`}).join('')}</tbody>`).join('')
-+`</table>`;
-$('#rp-two').onclick=()=>{const on=$('#rp-two').getAttribute('aria-pressed')!='true';$('#rp-two').setAttribute('aria-pressed',on);$('#rp-two').textContent=on?'Show single-floor prices':'Show two-floor prices';
- document.querySelectorAll('#rp thead b').forEach((b,i)=>{const p=P[i][1];if(p)b.textContent=(narrow?'':'From ')+eur(on?p*1.35:p)})};
-document.querySelectorAll('#rp tr.g button').forEach(btn=>btn.onclick=()=>{const o=btn.getAttribute('aria-expanded')!='true';btn.setAttribute('aria-expanded',o);btn.textContent=(o?'▾':'▸')+btn.textContent.slice(1);btn.closest('tbody').querySelectorAll('tr.i').forEach(r=>r.hidden=!o)});
-const panel=$('#rp'),tab=$('#rp-tab');
-function open(o){if(!o)document.querySelectorAll('#rp tr.g button[aria-expanded=true]').forEach(b=>b.click());
- panel.classList.toggle('open',o);tab.classList.toggle('open',o);tab.setAttribute('aria-expanded',o)}
-const shut=()=>{open(false);tab.focus()};
-tab.onclick=()=>{const o=!panel.classList.contains('open');open(o);if(o)setTimeout(()=>$('#rp-x').focus(),50)};
-$('#rp-x').onclick=shut;
-document.querySelectorAll('[data-rp-open]').forEach(b=>b.onclick=()=>{open(true);setTimeout(()=>$('#rp-x').focus(),50)});
-$('#rp .rp-cta').onclick=()=>open(false);
-addEventListener('keydown',e=>{if(e.key=='Escape'&&panel.classList.contains('open'))shut()});
-tab.hidden=false;
-})();
+/* Pricing & packages page. Edit prices and package contents in P, GET and CU below. */
+{
+const IC={"bulb": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7\" /> <path d=\"M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3\" /> <path d=\"M9.7 17l4.6 0\" /> </svg>", "win": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M12 3c-3.866 0 -7 3.272 -7 7v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1 -1v-10c0 -3.728 -3.134 -7 -7 -7z\" /> <path d=\"M5 13l14 0\" /> <path d=\"M12 3l0 18\" /> </svg>", "ac": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M8 16a3 3 0 0 1 -3 3\" /> <path d=\"M16 16a3 3 0 0 0 3 3\" /> <path d=\"M12 16v4\" /> <path d=\"M3 5m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z\" /> <path d=\"M7 13v-3a1 1 0 0 1 1 -1h8a1 1 0 0 1 1 1v3\" /> </svg>", "bolt": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" /> </svg>", "drop": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546z\" /> </svg>", "wind": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24\" /> <path d=\"M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24\" /> <path d=\"M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24\" /> </svg>", "door": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M14 12v.01\" /> <path d=\"M3 21h18\" /> <path d=\"M6 21v-16a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v16\" /> </svg>", "bell": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6\" /> <path d=\"M9 17v1a3 3 0 0 0 6 0v-1\" /> <path d=\"M21 6.727a11.05 11.05 0 0 0 -2.794 -3.727\" /> <path d=\"M3 6.727a11.05 11.05 0 0 1 2.792 -3.727\" /> </svg>", "cam": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M3 3m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z\" /> <path d=\"M12 14m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M19 7v7a7 7 0 0 1 -14 0v-7\" /> <path d=\"M12 14l.01 0\" /> </svg>", "lock": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\"/> <path d=\"M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z\" /> <path d=\"M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0\" /> <path d=\"M8 11v-4a4 4 0 1 1 8 0v4\" /> </svg>"};
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>s.replace(/&/g,'&amp;');
+// Packages: p = single-floor fee in euro, two floors add 35%
+const P=[
+{n:'Scope & BOQ',t:'See how I work before you commit',p:149,d:'3–5',r:1,s:'1 week',cap:'You know what each room should do and what to buy, with quantities.',l:['Kickoff call and layout review','Room-by-room function list','Written scope document','Device list with quantities, 1 brand option','Power supply, panel items and cable requirements']},
+{n:'Design',t:'Drawings your electrician can wire from',p:481.25,d:'7–10',r:1,s:'2 weeks',cap:'Every device has a place, and the wiring back to the panel is drawn.',l:['Device layout per floor','Wiring topology','A second brand option in the BOQ']},
+{n:'Design + Programming',t:'Designed, programmed and handed over',p:1375,d:'12–17',r:2,s:'1 month',cap:'The home responds. Tap a room to switch its lights.',l:['Group address list','Remote device programming','Scenes and schedules','Testing checklist','ETS project file handover','User guide']}];
+// Extras: [name, note, package level that already includes it]
+const CU=[['Design work',[['Scope and BOQ','What each room does, what to buy',0],['Device layouts and wiring','Drawings for every floor',1],['Panel / DB schedule','What sits where in the panel'],['Riser drawings','Cabling between floors'],['As-built drawings','Updated to match the site']]],['Programming and support',[['ETS programming','Remote, with project file',2],['Installer support','Wiring questions and photo checks'],['Installer quotation review','A second look before you sign']]],['Extra systems',[['Voice control','Lights and scenes by voice'],['Multiroom audio and AV','Music and video by room'],['Solar, battery and EV charger','Use your own power first'],['Home Assistant dashboard','One screen for the home'],['Modbus, BACnet and Matter','Links to other equipment'],['Something else','Tell me on the call']]]];
+const LV={};CU.forEach(g=>g[1].forEach(x=>{if(x[2]!=null)LV[x[0]]=x[2]}));
+const SY=[['Lighting control','bulb','Dimming and scenes',0],['Blinds and shading','win','Follow sun and time',0],['Air conditioning and heating','ac','Climate by room',0],['Energy monitoring','bolt','See what uses power',1],['Weather station','wind','Reacts to wind and rain',1],['Water leak and smoke alerts','drop','Warnings on your phone',2],['Intruder alarm','bell','Armed when you leave',2],['CCTV cameras','cam','Live view in one place',2],['Video intercom, gate and garage','door','See and open from anywhere',3],['Access control and smart locks','lock','Keyless entry',3]];
+// What each package brings, for the request summary
+const GET=[['Scope document and room-by-room functions','Device list with quantities, 1 brand option'],['Scope document and room-by-room functions','Device list with quantities, 2 brand options','Device layout per floor','Wiring topology'],['Scope document and room-by-room functions','Device list with quantities, 2 brand options','Device layout per floor','Wiring topology','Remote programming, scenes and schedules','Testing checklist, ETS project file and user guide']];
+const NT=[['Hardware and materials','You or your installer buys them from the BOQ'],['Installation and cabling','Done by your electrician'],['On-site support','I support you remotely'],['Architectural plan','I need yours to start'],['Furniture layout','Shows where switches and sensors go'],['Electrical plan','Can be quoted separately'],['Light fixture plan','Can be quoted separately'],['Certified fire alarm system','Smoke alerts do not replace it'],['Permits and local approvals','Handled by your local contractor']];
+const FN=['1 floor','2 floors','More'];
+let lv=1,fl=0,pk=null,cu=new Set(),back;
+const price=i=>fl==2?'Custom quote':(i?'From ':'')+'€'+Math.round(P[i].p*(fl?1.35:1)).toLocaleString('en-GB');
+const ul=(a,c='')=>`<ul class="${c}">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,ic=k=>`<span class="ic" aria-hidden="true">${IC[k]}</span>`;
+const floors=k=>`<div class="st" role="group" aria-label="Floors"><button data-${k}="-1" aria-label="Fewer floors">−</button><span aria-live="polite">${FN[fl]}</span><button data-${k}="1" aria-label="More floors">+</button></div>`;
+const item=([x,d,l])=>{
+ if(pk!=null&&l<=pk)return `<div class="inc"><span><b>${x}</b><small>In your package</small></span><i role="img" aria-label="Included">✓</i></div>`;
+ const up=pk!=null&&l>pk;
+ return `<button data-cu="${x}" aria-pressed="${cu.has(x)}"><span><b>${x}</b><small>${up?'Moves you to '+P[l].n:d}</small></span><i aria-hidden="true">${cu.has(x)?'✓':'+'}</i></button>`};
+const bill=ed=>`${pk==null?'':`<h4>What you get</h4><div class="ln"><b>${esc(P[pk].n)} package<small>${['1 floor','2 floors','3 or more floors'][fl]}</small></b><b>${price(pk)}</b>${ed?`<button data-act="nopk" aria-label="Remove ${esc(P[pk].n)}">×</button>`:''}</div>${ul([...GET[pk],`${P[pk].r} revision${P[pk].r>1?'s':''}, ${P[pk].s} of remote support`],'ck')}`}${cu.size?`<h4>${pk==null?'Parts you picked':'Extra services'}</h4>${[...cu].map(x=>`<div class="ln"><span>${x}</span><span class="mut">To be quoted</span>${ed?`<button data-rm="${x}" aria-label="Remove ${x}">×</button>`:''}</div>`).join('')}`:''}<div class="ln tot"><span>Final price</span><span>Set after our meeting</span></div>`;
+$('tr').insertAdjacentHTML('beforeend',P.map((p,i)=>`<button data-lv="${i}"><i></i>${esc(p.n)}</button>`).join(''));
+function draw(){
+ const f=document.activeElement,key=f&&f.dataset?Object.entries(f.dataset)[0]:null,p=P[lv],any=pk!=null||cu.size;
+ all('#tr button').forEach((b,i)=>{b.setAttribute('aria-pressed',i==lv);b.className=i<=lv?'on':''});$('fill').style.width=lv*33.33+'%';
+ $('plan').className='lv'+(lv+1);$('cap').textContent=p.cap;
+ all('.rm').forEach(r=>{if(lv==2){r.setAttribute('role','button');r.setAttribute('tabindex',0);r.setAttribute('aria-label',r.dataset.r+' lights');r.setAttribute('aria-pressed',r.classList.contains('lit'))}else['role','tabindex','aria-label','aria-pressed'].forEach(a=>r.removeAttribute(a))});
+ $('info').innerHTML=`<h2>${esc(p.n)}</h2><p class="mut">${p.t}</p><div class="pr"><p class="price">${price(lv)}</p>${floors('st')}</div><div class="facts"><span><b>${fl?'By project':p.d}</b>${fl?'delivery':'working days'}</span><span><b>${p.r}</b>revision${p.r>1?'s':''}</span><span><b>${p.s}</b>support</span></div>${lv?`<p style="font-weight:600">Everything in ${esc(P[lv-1].n)}, plus:</p>`:''}${ul(p.l,'ck')}<button class="cta" data-act="go">Choose ${esc(p.n)}</button>`;
+ $('cl').textContent=pk==null?'Pick only the parts you need and get one fixed quote for exactly those.':`${P[pk].n} is in your request. Add any extras, or check out as it is.`;
+ $('cb').innerHTML=`<div class="two" style="grid-template-columns:var(--cg)"><div>${CU.map(g=>`<h3>${g[0]}</h3><div class="li">${g[1].map(item).join('')}</div>`).join('')}</div><div class="bk"><h3>Your request</h3><div class="fr"><span>Floors</span>${floors('sb')}</div>${any?bill(1):'<p class="mut sm" style="margin-top:12px">Choose a package above, or add parts from the list.</p>'}<button class="cta" data-act="out">Check out</button><p class="sm" id="cs" aria-live="polite"></p></div></div>`;
+ $('mb').className=any?'on':'';$('mb').innerHTML=any?`<span>${pk==null?'Custom request':esc(P[pk].n)}${cu.size?`, ${cu.size} ${pk==null?'part':'extra'}${cu.size>1?'s':''}`:''}</span><button class="cta" data-act="out">Check out</button>`:'';
+ if(key&&!document.contains(f)){const e=all(`[data-${key[0]}="${key[1]}"]`).find(x=>x.offsetParent);e&&e.focus({preventScroll:true})}
+}
+$('vb').innerHTML=`<h2>What is covered</h2><div class="g5">${SY.map(s=>`<div>${ic(s[1])}<b>${s[0]}</b><small>${s[2]}</small></div>`).join('')}</div><div class="nt"><h3>What is not included</h3><ul class="no">${NT.map(n=>`<li><b>${n[0]}</b><small>${n[1]}</small></li>`).join('')}</ul></div>`;
+// Meeting slots: Sunday to Thursday, 15:00 to 21:00 in Dhaka (UTC+6, no DST), shown in the visitor's own time
+const DH=6*36e5,fmt=(t,o,z)=>new Intl.DateTimeFormat('en-GB',{...o,timeZone:z}).format(t),WD={weekday:'short',day:'numeric',month:'short'},HM={hour:'2-digit',minute:'2-digit'};
+const days=[];for(let i=1;days.length<10;i++){const t=new Date(Date.now()+DH+i*864e5);if(t.getUTCDay()<5)days.push(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()))}
+$('dy').innerHTML='<option value="">Choose a day</option>'+days.map(d=>`<option value="${d}">${fmt(d,WD,'UTC')}</option>`).join('');
+const times=()=>{const v=$('tm').value,d=+$('dy').value||days[0];$('tm').innerHTML='<option value="">Choose a time</option>'+[15,16,17,18,19,20].map(h=>`<option value="${h}">${fmt(d+h*36e5-DH,HM)}</option>`).join('')+'<option value="x">Another time</option>';$('tm').value=v};
+const slot=()=>{const d=+$('dy').value,h=$('tm').value;$('sl').textContent=h=='x'?'Write the time that suits you in the note below.':d&&h?`${fmt(d+h*36e5-DH,{...WD,...HM})} your time, ${h}:00 in Dhaka. I confirm it by email or WhatsApp.`:'30 minutes on Google Meet. Times are shown in your own time zone.'};
+$('dy').addEventListener('change',()=>{times();slot()});$('tm').addEventListener('change',slot);times();slot();
+const setPk=i=>{pk=lv=i;[...cu].forEach(x=>LV[x]<=i&&cu.delete(x))};
+const shut=()=>{$('bk').hidden=true;back&&document.contains(back)&&back.focus({preventScroll:true})};
+const room=r=>{if(lv==2){r.classList.toggle('lit');draw()}};
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.rm');if(r)return room(r);const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id=='bb')return shut();if(b.form)return;
+ if(d.lv)lv=+d.lv;else if(d.st||d.sb)fl=Math.max(0,Math.min(2,fl+ +(d.st||d.sb)));
+ else if(d.cu){if(pk!=null&&LV[d.cu]>pk)setPk(LV[d.cu]);else cu.has(d.cu)?cu.delete(d.cu):cu.add(d.cu)}
+ else if(d.rm)cu.delete(d.rm);else if(d.act=='nopk')pk=null;
+ else if(d.act=='go'){setPk(lv);draw();$('cust').scrollIntoView();return}
+ else if(d.act=='out'){if(pk==null&&!cu.size){$('cs').textContent='Choose a package or add a part first.';return}
+  back=b;$('bm').innerHTML=bill(0);$('er').textContent='';$('bk').hidden=false;$('bk').scrollTop=0;$('nm').focus({preventScroll:true});return}
+ draw()});
+$('fm').addEventListener('submit',e=>{e.preventDefault();
+ const bad=['nm','em','ph','dy','tm'].find(i=>!$(i).value.trim()||!$(i).checkValidity()),er=$('er'),b=$('fm').querySelector('.cta');
+ er.className='';
+ if(bad){er.textContent={nm:'Enter your name.',em:'Enter a valid email address.',ph:'Enter a phone number.',dy:'Pick a day for the meeting.',tm:'Pick a time for the meeting.'}[bad];$(bad).focus();return}
+ const F=new FormData(),d=+$('dy').value,h=$('tm').value,day=fmt(d,WD,'UTC');
+ const put=(k,v)=>F.append(k,v);
+ put('name',$('nm').value);put('email',$('em').value);put('phone',$('ph').value);
+ put('meeting (Dhaka time)',h=='x'?`${day}, another time (see note)`:`${day}, ${h}:00`);
+ if(h!='x')put('meeting (client time)',`${fmt(d+h*36e5-DH,{...WD,...HM})} ${Intl.DateTimeFormat().resolvedOptions().timeZone||''}`);
+ put('package',pk==null?'None (custom request)':`${P[pk].n}, ${price(pk)}`);put('floors',['1','2','3 or more'][fl]);
+ put('extras',[...cu].join(', ')||'None');put('note',$('ms').value);
+ put('_honey',$('hp').value);put('_subject','Package request from reman.dev');put('_template','table');put('_captcha','false');
+ b.disabled=true;er.className='ok';er.textContent='Sending...';
+ fetch($('fm').action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:F})
+ .then(r=>{if(!r.ok)throw 0;er.textContent='Thank you. I received your request and will confirm the meeting time by email or WhatsApp.';b.hidden=true})
+ .catch(()=>{b.disabled=false;er.className='';er.textContent='Could not send. Please message me on WhatsApp instead (link in the footer).'})});
+addEventListener('keydown',e=>{if(!$('bk').hidden){if(e.key=='Escape')shut();if(e.key=='Tab'){const a=all('input,select,textarea,button',$('bk')),i=a.indexOf(document.activeElement);if(e.shiftKey?i<=0:i==a.length-1){e.preventDefault();a[e.shiftKey?a.length-1:0].focus()}}return}
+ const r=e.target.closest&&e.target.closest('.rm');if(r&&(e.key=='Enter'||e.key==' ')){e.preventDefault();room(r)}});
+const cg=()=>document.documentElement.style.setProperty('--cg',innerWidth<=700?'minmax(0,1fr)':'minmax(0,1.7fr) minmax(0,1fr)');addEventListener('resize',cg);cg();
+draw();
+}

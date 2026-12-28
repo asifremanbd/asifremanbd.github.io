@@ -24,16 +24,16 @@
           seen.unobserve(x.target); mark('view_' + x.target.id);
         });
       }, { rootMargin: '0px 0px -40% 0px' });
-      ['services', 'clients', 'reviews', 'how', 'who', 'book', 'articles'].forEach(function (id) {
+      ['services', 'clients', 'reviews', 'how', 'who', 'book', 'articles', 'cust', 'cov'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) seen.observe(el);
       });
     }
     document.addEventListener('click', function (e) {
-      if (e.target.closest('#rp-tab, [data-rp-open]')) mark('pricing_open');
+      if (e.target.closest('a[href$="/pricing/"]')) mark('pricing_open');
       else if (e.target.closest('a[href$="#book"]')) mark('book_click');
     }, true);
-    var meet = document.getElementById('meet'), started = false;
+    var meet = document.getElementById('meet') || document.getElementById('fm'), started = false;
     if (meet) {
       meet.addEventListener('focusin', function (e) {
         if (!started && e.target.matches('input, textarea')) { started = true; mark('form_start'); }

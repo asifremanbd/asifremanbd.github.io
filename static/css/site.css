@@ -290,7 +290,5 @@ html.day-snap{scroll-snap-type:y mandatory}
 .rv-close{float:right;margin-left:8px;border:0;background:none;font-size:24px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.rv-track{animation:none}.rv-row{overflow-x:auto}.rv-card.dup,.rv-pause{display:none}}
 
-/* pricing link on the front page */
-#rp-tab,#rp-tab:hover{position:fixed;right:0;top:38%;z-index:9;background:var(--navy);color:var(--amber);border-radius:12px 0 0 12px;padding:18px 11px;writing-mode:vertical-rl;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(4,9,20,.35)}
+/* starting price line on the front page */
 .from{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
-@media(max-width:600px){#rp-tab{font-size:13px;padding:14px 7px}}

@@ -311,7 +311,7 @@ Winter is the right time to plan this. Pipes, valve boxes and backflow protectio
 
 Start with one zone, make it stop safely, and then add the clever parts.
 
-I am Asif Reman. I help global projects integrate automation, IoT, security and intelligent building technologies. If you are planning a smart garden as part of a KNX or smart home project, you are welcome to get in touch.
+I am Asif Reman. I help global projects integrate automation, IoT, security and intelligent building technologies. If you are planning a smart garden as part of a KNX or smart home project, [book a meeting](https://reman.dev/#book) or see [how pricing works](https://reman.dev/pricing/).
 
 **Read next:** [Cut your power bill in 2027](https://reman.dev/posts/smart-home-cut-power-bill-2027/) and [Smart home heating in 2027](https://reman.dev/posts/smart-home-heating-automation-2027/).
 

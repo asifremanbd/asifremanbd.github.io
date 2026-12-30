@@ -68,7 +68,7 @@ $('fm').addEventListener('submit',e=>{e.preventDefault();
  if(h!='x')put('meeting (client time)',`${fmt(d+h*36e5-DH,{...WD,...HM})} ${Intl.DateTimeFormat().resolvedOptions().timeZone||''}`);
  put('package',pk==null?'None (custom request)':`${P[pk].n}, ${price(pk)}`);put('floors',['1','2','3 or more'][fl]);
  put('extras',[...cu].join(', ')||'None');put('note',$('ms').value);
- put('_honey',$('hp').value);put('_subject','Package request from reman.dev');put('_template','table');put('_captcha','false');
+ put('_honey',$('hp').value);put('_subject','Package request from asifreman.com');put('_template','table');put('_captcha','false');
  b.disabled=true;er.className='ok';er.textContent='Sending...';
  fetch($('fm').action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:F})
  .then(r=>{if(!r.ok)throw 0;er.textContent='Thank you. I received your request and will confirm the meeting time by email or WhatsApp.';b.hidden=true})

@@ -56,7 +56,7 @@
     window['ga-disable-' + ID] = true;
     document.cookie.split(';').forEach(function (c) {
       var n = c.split('=')[0].trim();
-      if (/^(_ga|_clck|_clsk)/.test(n)) ['', '; domain=.reman.dev'].forEach(function (d) {
+      if (/^(_ga|_clck|_clsk)/.test(n)) ['', '; domain=.asifreman.com'].forEach(function (d) {
         document.cookie = n + '=; max-age=0; path=/' + d;
       });
     });

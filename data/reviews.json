@@ -1,15 +1,5 @@
 [
  {
-  "name": "Ahsan Al Rupom",
-  "who": "Senior Software Engineer",
-  "flag": "",
-  "stars": 0,
-  "text": "Asif is a famous and creative person during our 4 years of engineering degree that we have enjoyed together. He always shared his creative ideas with us to force us to dream about individual ambitions. He was a great organizer for all the events we managed together at the university. I wish him all the very best in the future.",
-  "cat": "University classmate",
-  "img": "",
-  "src": "linkedin"
- },
- {
   "name": "domotech_ao",
   "who": "Angola",
   "flag": "🇦🇴",
@@ -70,16 +60,6 @@
   "src": "fiverr"
  },
  {
-  "name": "kevinc1967",
-  "who": "Ireland",
-  "flag": "🇮🇪",
-  "stars": 5,
-  "text": "Thanks Asif Onto the next project",
-  "cat": "Electrical Engineering",
-  "img": "",
-  "src": "fiverr"
- },
- {
   "name": "tarun81nair",
   "who": "Switzerland",
   "flag": "🇨🇭",
@@ -110,31 +90,11 @@
   "src": "fiverr"
  },
  {
-  "name": "vishnuagrawa168",
-  "who": "Nepal",
-  "flag": "🇳🇵",
-  "stars": 5,
-  "text": "Hi Asif, thanks for the refined BOQ. This looks good and much better balanced. Please proceed with Phase 3.",
-  "cat": "",
-  "img": "boq",
-  "src": "fiverr"
- },
- {
   "name": "edilov08",
   "who": "Bulgaria",
   "flag": "🇧🇬",
   "stars": 5,
   "text": "The perfect professional.",
-  "cat": "Programming & Tech",
-  "img": "",
-  "src": "fiverr"
- },
- {
-  "name": "vishnuagrawa168",
-  "who": "Nepal",
-  "flag": "🇳🇵",
-  "stars": 5,
-  "text": "Great experience—clear, optimized KNX design with strong technical support and excellent communication throughout.",
   "cat": "Programming & Tech",
   "img": "",
   "src": "fiverr"

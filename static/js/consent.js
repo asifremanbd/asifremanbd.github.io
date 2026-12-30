@@ -1,7 +1,7 @@
 // Google Analytics and Microsoft Clarity load only after the visitor accepts. Choice is kept in localStorage.
 (function () {
   var ID = 'G-R4K7LJT2FJ', CLARITY = 'zz22eh9v2w', KEY = 'reman-consent-2', OLD = 'reman-consent', loaded = false, box;
-  if (!/(^|\.)reman\.dev$/.test(location.hostname)) return;
+  if (!/(^|\.)asifreman\.com$/.test(location.hostname)) return;
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   // An earlier "yes" covered Google Analytics only, so it is asked again. An earlier "no" stands.

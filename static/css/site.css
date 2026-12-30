@@ -292,3 +292,5 @@ html.day-snap{scroll-snap-type:y mandatory}
 
 /* starting price line on the front page */
 .from{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+
+@media(max-width:480px){header.site .brand small{font-size:9.5px;letter-spacing:.04em;white-space:nowrap}}

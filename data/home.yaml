@@ -1,6 +1,6 @@
 services:
   - {title: "Smart home & building design", text: "KNX and DALI system design for lighting, shading, climate and audio-video, planned before the walls close.", tags: "KNX · DALI · BMS · hotel guest rooms"}
-  - {title: "Programming & remote commissioning", text: "Control programming with someone on site for the physical connections, done remotely.", tags: "ETS · Control4 · Crestron · Lutron · Home Assistant · Casambi"}
+  - {title: "Programming & remote commissioning", text: "Control programming with someone on site for the physical connections, done remotely.", tags: "ETS · Home Assistant · Casambi"}
   - {title: "Security & ELV design", text: "CCTV coverage, intruder alarm, video door entry, gate access and data points laid out on your drawings.", tags: "CCTV · access control · intercom · structured cabling"}
   - {title: "Predictive Wi-Fi design", text: "Access point layout with coverage and capacity heatmaps, delivered as a report you can hand to your client.", tags: "Ekahau · homes · offices · warehouses"}
   - {title: "CAD drawings & BOQ", text: "Wiring and device layouts, schematics, riser diagrams, cabinet shop drawings, as-builts and bills of quantities.", tags: "AutoCAD · DWG + PDF"}

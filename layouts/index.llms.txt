@@ -1,6 +1,6 @@
 # {{ site.Title }}
 
-> {{ site.Params.description }} Remote KNX and smart-home electrical design consultant serving the UK, EU, GCC and US. Practical, standards-referenced guides on residential electrical design, protection and solar for KNX smart homes.
+> {{ site.Params.description }} Asif Reman is a Smart Home & Building Systems Architect working remotely from Dhaka for integrators, electrical contractors, consultants and homeowners. Services: KNX and DALI system design; ETS programming and remote commissioning; security and low-voltage (ELV) layouts; predictive Wi-Fi design in Ekahau; CAD drawings, riser diagrams and bills of quantities; IoT and Home Assistant dashboards. Practical, standards-referenced guides on residential electrical design, protection and solar for KNX smart homes.
 
 ## Guides
 Full text of every guide in one file (for AI assistants): {{ "/llms-full.txt" | absURL }}
